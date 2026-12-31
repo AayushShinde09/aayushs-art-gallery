@@ -4,6 +4,6 @@
   "private": true,
   "description": "Aayush Shinde artist portfolio and shop (static site + Vercel serverless functions for Razorpay).",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
