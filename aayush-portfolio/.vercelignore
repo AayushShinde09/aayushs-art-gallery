@@ -1,0 +1,7 @@
+# Never upload local secrets with a deployment
+.env
+.env.local
+.env.production
+.env.development
+.env.preview
+.env.*.local

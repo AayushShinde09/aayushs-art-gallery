@@ -1,0 +1,9 @@
+{
+  "name": "aayush-art-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aayush Shinde artist portfolio and shop (static site + Vercel serverless functions for Razorpay).",
+  "engines": {
+    "node": "20.x"
+  }
+}

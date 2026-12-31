@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <style>
   :root {
     --ink: #141312; --ink-2: #1b1917; --ink-3: #101010;
@@ -48,9 +49,26 @@
   .container { width: min(1200px, 100% - 48px); margin: 0 auto; }
   section[id] { scroll-margin-top: 70px; }
 
-  /* ---------- Header ---------- */
-  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; border-bottom: 1px solid transparent; transition: background .35s, border-color .35s; }
-  .site-header.scrolled { background: rgba(20,19,18,0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line-dark); }
+  /* ---------- Header (Liquid Glass) ---------- */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: linear-gradient(180deg, rgba(30,28,25,0.58) 0%, rgba(20,19,18,0.42) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 32px rgba(0,0,0,0.22);
+    transition: background .35s, border-color .35s, box-shadow .35s;
+  }
+  .site-header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(239,233,223,0.05) 0%, rgba(255,255,255,0.34) 22%, rgba(216,195,160,0.48) 50%, rgba(255,255,255,0.34) 78%, rgba(239,233,223,0.05) 100%);
+    box-shadow: 0 1px 12px rgba(216,195,160,0.2);
+  }
+  .site-header.scrolled {
+    background: linear-gradient(180deg, rgba(24,22,20,0.78) 0%, rgba(18,17,15,0.68) 100%);
+    border-bottom-color: rgba(255,255,255,0.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 36px rgba(0,0,0,0.38);
+  }
   .header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
   .as-logo { width: 36px; height: 36px; display: block; flex-shrink: 0; }
@@ -62,8 +80,29 @@
   .nav-desktop a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
   .nav-desktop a:hover, .nav-desktop a.active { color: var(--cream); }
   .nav-desktop a:hover::after, .nav-desktop a.active::after { transform: scaleX(1); }
-  .header-cta { border: 1px solid rgba(239,233,223,.3); border-radius: 999px; padding: 10px 20px; color: var(--cream); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
-  .header-cta:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 9px 15px; color: var(--cream); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, transform .25s;
+  }
+  .cart-btn:hover { background: rgba(216,195,160,0.18); border-color: var(--gold); transform: translateY(-1px); }
+  .cart-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+    background: var(--gold); color: var(--ink); font-size: .62rem; font-weight: 600; letter-spacing: 0;
+  }
+  .header-cta {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.24);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+    border-radius: 999px; padding: 10px 20px; color: var(--cream); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, transform .25s;
+  }
+  .header-cta:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); transform: translateY(-1px); }
   .menu-toggle { display: none; background: none; border: 1px solid var(--line-dark); color: var(--cream); width: 42px; height: 42px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; align-items: center; justify-content: center; }
 
   /* ---------- Mobile Nav ---------- */
@@ -107,28 +146,79 @@
   .hero-facts span { display: inline-flex; align-items: center; white-space: nowrap; }
   .hero-facts span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-deep); margin: 0 13px; flex-shrink: 0; }
 
-  /* Hero Viewer */
-  .viewer { border: 1px solid var(--line-dark); border-radius: 6px; overflow: hidden; background: var(--ink-2); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
-  .viewer-stage { position: relative; height: clamp(330px, 48vh, 500px); display: flex; align-items: center; justify-content: center; padding: 32px 42px; transition: background .6s ease; touch-action: pan-y; }
-  .viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 2px; box-shadow: 0 24px 60px rgba(0,0,0,.45); cursor: zoom-in; background: #fff; }
-  .viewer-stage img.swap, .modal-stage.swap img { animation: imgFade .4s ease; }
-  @keyframes imgFade { from { opacity: .2; } to { opacity: 1; } }
-  .viewer-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,.88); color: #111; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; z-index: 2; transition: background .2s, transform .2s var(--ease), box-shadow .2s; }
-  .viewer-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
-  .viewer-arrow.prev { left: 12px; }
-  .viewer-arrow.next { right: 12px; }
-  .viewer-count { position: absolute; left: 16px; bottom: 14px; background: rgba(20,19,18,.78); color: var(--cream); font-size: .6rem; letter-spacing: .14em; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
-  .viewer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 16px 18px 18px; background: #191816; border-top: 1px solid var(--line-dark); flex-wrap: wrap; }
-  .viewer-info { flex: 1 1 140px; min-width: 0; }
-  .viewer-title { font-family: var(--font-display); font-size: 1.42rem; font-weight: 500; line-height: 1.1; }
-  .viewer-meta { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: #9a9184; margin-top: 4px; }
-  .viewer-desc { flex-basis: 100%; padding-top: 12px; border-top: 1px solid var(--line-dark); font-size: .78rem; line-height: 1.6; color: #b3aa9c; }
-  .viewer-dots { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-  .viewer-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a453e; border: none; padding: 0; cursor: pointer; transition: background .2s, transform .2s; }
-  .viewer-dot:hover { background: #8a7f6d; }
-  .viewer-dot.active { background: var(--gold); transform: scale(1.3); }
-  .viewer-open { background: none; border: none; color: var(--gold); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; white-space: nowrap; padding: 6px 2px; transition: color .2s; }
-  .viewer-open:hover { color: #fff; }
+  /* Hero Showcase (Gallery Wall & Horizontal Slide) */
+  .hero-showcase {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 58px 20px 26px; border-radius: 12px; overflow: hidden;
+    background:
+      radial-gradient(420px 320px at 38% 12%, rgba(232,199,138,0.16) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(35,34,30,0.72) 0%, rgba(22,21,19,0.92) 86%, rgba(56,38,24,0.38) 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-lamp {
+    position: relative; width: 128px; height: 7px; border-radius: 4px; margin-bottom: 18px; margin-right: 76px;
+    background: linear-gradient(90deg, #7d623b 0%, #e4c996 50%, #7d623b 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.6), 0 8px 28px rgba(232,199,138,0.38);
+  }
+  .hero-lamp::before {
+    content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 9px; background: #6b5332; border-radius: 0 0 3px 3px;
+  }
+  .hero-deck-wrap { position: relative; width: 100%; height: 390px; display: flex; align-items: center; justify-content: center; }
+  .hero-deck { position: relative; width: 270px; height: 365px; touch-action: pan-y; }
+  .hero-card {
+    position: absolute; inset: 0; padding: 10px; border-radius: 3px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #e7d4b0 0%, #9f7e4f 28%, #d9c094 52%, #7f6139 78%, #cbb182 100%);
+    box-shadow: 0 26px 60px rgba(0,0,0,0.72), inset 0 1px 1px rgba(255,255,255,0.45);
+    transition: transform .6s var(--ease), opacity .5s var(--ease), filter .5s var(--ease);
+    opacity: 0; pointer-events: none; transform: translateX(380px) scale(0.76); z-index: 0;
+  }
+  .hero-card.is-front { opacity: 1; pointer-events: auto; transform: translateX(-38px) scale(1); z-index: 3; cursor: zoom-in; }
+  .hero-card.is-next { opacity: .88; pointer-events: auto; transform: translateX(246px) scale(0.76); z-index: 2; filter: brightness(0.84); }
+  .hero-card.is-prev { opacity: 0; pointer-events: none; transform: translateX(-330px) scale(0.76); z-index: 1; }
+  .hero-card.is-front:hover { transform: translateX(-38px) translateY(-3px) scale(1.01); }
+  .hero-mat {
+    width: 100%; height: 100%; padding: 15px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #f3ede2 0%, #e7dfd1 100%);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.28);
+  }
+  .hero-mat img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .hero-plaque {
+    position: absolute; right: 20px; bottom: 56px; z-index: 4; width: 146px;
+    padding: 8px 10px; border-radius: 2px; text-align: left;
+    background: #efe9df; color: #1f1c18;
+    border: 1px solid #b89c6d;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    transition: opacity .35s ease;
+  }
+  .hero-plaque-artist { font-size: .46rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #1f1c18; }
+  .hero-plaque-title { font-family: var(--font-display); font-size: .78rem; font-weight: 600; line-height: 1.15; margin-top: 2px; color: #1f1c18; }
+  .hero-plaque-meta { font-size: .48rem; color: #6b6459; margin-top: 2px; line-height: 1.3; }
+  .hero-nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(20,19,18,0.72); border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: var(--cream); font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .hero-nav-btn:hover { background: rgba(216,195,160,0.22); border-color: var(--gold); transform: translateY(-50%) scale(1.06); }
+  .hero-nav-btn.prev { left: 8px; }
+  .hero-nav-btn.next { right: 8px; }
+  .hero-wall-foot { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+  .hero-exhibition-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px;
+    background: rgba(20,19,18,0.7); border: 1px solid rgba(255,255,255,0.18);
+    color: var(--cream); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+    transition: background .25s, border-color .25s;
+  }
+  .hero-exhibition-btn:hover { background: rgba(216,195,160,0.2); border-color: var(--gold); }
+  .hero-caption { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: #9f9688; }
 
   /* ---------- Strip (cream) ---------- */
   .strip { background: var(--cream); color: var(--text-dark); padding: 76px 0; }
@@ -154,11 +244,28 @@
   .ed-list { display: flex; flex-direction: column; gap: 104px; }
   .ed-row { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
   .ed-row.reverse .ed-media { order: 2; }
-  .ed-media { position: relative; aspect-ratio: 1/1; background: #f2ede4; border-radius: 3px; overflow: hidden; }
-  .ed-media-btn { width: 100%; height: 100%; padding: 30px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: zoom-in; }
-  .ed-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 45px rgba(0,0,0,.22); transition: transform .7s var(--ease); }
+  .ed-media {
+    position: relative; aspect-ratio: 1/1; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(216,195,160,0.04) 48%, rgba(255,255,255,0.02) 100%);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.18), 0 0 60px rgba(216,195,160,0.12);
+    transition: border-color .35s, box-shadow .35s;
+  }
+  .ed-media::before {
+    content: ""; position: absolute; inset: 8%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 50% 48%, rgba(216,195,160,0.28) 0%, rgba(239,233,223,0.08) 45%, transparent 74%);
+    filter: blur(22px);
+  }
+  .ed-media:hover {
+    border-color: rgba(216,195,160,0.34);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.56), inset 0 1px 0 rgba(255,255,255,0.24), 0 0 76px rgba(216,195,160,0.2);
+  }
+  .ed-media-btn { position: relative; z-index: 1; width: 100%; height: 100%; padding: 30px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: zoom-in; }
+  .ed-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 24px 54px rgba(0,0,0,.48); transition: transform .7s var(--ease); }
   .ed-media:hover img { transform: scale(1.025); }
-  .ed-num { position: absolute; top: 16px; left: 20px; font-family: var(--font-display); font-size: 1.05rem; color: rgba(31,28,24,.4); z-index: 1; pointer-events: none; }
+  .ed-num { position: absolute; top: 16px; left: 20px; font-family: var(--font-display); font-size: 1.05rem; color: rgba(239,233,223,.48); z-index: 2; pointer-events: none; }
   .ed-label { display: block; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
   .ed-text h3 { font-family: var(--font-display); font-size: clamp(2.2rem, 3.8vw, 3.5rem); font-weight: 500; line-height: 1; text-wrap: balance; }
   .ed-desc { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 1.18rem; line-height: 1.45; color: #c7bfb2; max-width: 40ch; }
@@ -216,12 +323,89 @@
   .shop-desc { font-size: .76rem; line-height: 1.55; color: #a59d8f; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .shop-price { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .95rem; color: var(--gold); font-weight: 500; }
   .shop-price small { font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: #8f8779; font-weight: 400; white-space: nowrap; }
-  .shop-buy { margin-top: 14px; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; background: none; border: 1px solid rgba(239,233,223,.24); color: var(--cream); padding: 10px 18px; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-  .shop-buy span { transition: transform .25s var(--ease); }
-  .shop-buy:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
-  .shop-buy:hover span { transform: translateX(3px); }
+  .shop-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .shop-buy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; background: var(--cream); border: 1px solid var(--cream); color: var(--ink); padding: 8px 15px; font-size: .6rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
+  .shop-buy:hover { background: #fff; transform: translateY(-1px); }
+  .shop-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; background: none; border: 1px solid rgba(239,233,223,.26); color: var(--cream); padding: 8px 14px; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .shop-add:hover, .shop-add.in-cart { background: rgba(216,195,160,.16); border-color: var(--gold); color: var(--gold); }
+  .shop-inq-link { background: none; border: 0; padding: 6px 4px; color: #9a9184; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: color .2s; margin-left: auto; }
+  .shop-inq-link:hover { color: var(--gold); }
   .shop-sold-note { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 1rem; color: #8f8779; }
   .shop-more-wrap { display: flex; justify-content: center; margin-top: 44px; }
+
+  /* ---------- Cart Drawer & UPI Checkout ---------- */
+  .drawer { position: fixed; inset: 0; z-index: 550; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility .28s; }
+  .drawer.active { opacity: 1; visibility: visible; pointer-events: auto; }
+  .drawer-backdrop { position: absolute; inset: 0; background: rgba(10,9,8,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .drawer-panel {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%);
+    background: linear-gradient(180deg, rgba(26,24,22,0.96) 0%, rgba(18,17,15,0.98) 100%);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid rgba(255,255,255,0.14);
+    display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .35s var(--ease);
+  }
+  .drawer.active .drawer-panel { transform: none; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid var(--line-dark); }
+  .drawer-head h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; }
+  .drawer-close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-dark); background: none; color: var(--cream); cursor: pointer; font-size: 1rem; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .cart-empty { margin: auto; text-align: center; color: var(--muted-light); font-size: .88rem; line-height: 1.7; max-width: 28ch; }
+  .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line-dark); border-radius: 8px; }
+  .cart-item img { width: 64px; height: 76px; object-fit: contain; background: #f2ede4; border-radius: 4px; padding: 4px; }
+  .cart-item-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; }
+  .cart-item-meta { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-light); margin-top: 2px; }
+  .cart-item-price { font-size: .88rem; color: var(--gold); margin-top: 4px; }
+  .cart-remove { background: none; border: 1px solid var(--line-dark); color: var(--muted-light); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: .8rem; }
+  .cart-remove:hover { color: var(--cream); border-color: var(--cream); }
+  .drawer-foot { padding: 20px 24px 26px; border-top: 1px solid var(--line-dark); background: rgba(14,13,12,0.8); }
+  .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .cart-total-row span { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-light); }
+  .cart-total-row strong { font-family: var(--font-display); font-size: 1.7rem; color: var(--gold); font-weight: 500; }
+
+  .checkout-panel {
+    position: relative; z-index: 1; width: min(760px, 100%); max-height: calc(100vh - 48px); overflow-y: auto;
+    background: linear-gradient(160deg, rgba(28,26,23,0.97) 0%, rgba(18,17,15,0.99) 100%);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 34px 32px 30px;
+    box-shadow: 0 40px 100px rgba(0,0,0,.65);
+  }
+  .checkout-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; padding-right: 40px; }
+  .checkout-head h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 500; }
+  .checkout-items { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--line-dark); border-radius: 8px; margin-bottom: 22px; }
+  .checkout-item-line { display: flex; justify-content: space-between; gap: 12px; font-size: .84rem; }
+  .checkout-item-line.total { border-top: 1px solid var(--line-dark); padding-top: 10px; margin-top: 4px; font-weight: 500; color: var(--gold); font-size: 1rem; }
+  .upi-box { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.28); border-radius: 10px; margin-bottom: 22px; }
+  .upi-qr-wrap { background: #fff; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .upi-qr-wrap img { width: 180px; height: 180px; display: block; }
+  .upi-details h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; }
+  .upi-details p { font-size: .8rem; line-height: 1.6; color: #b9b0a1; margin-bottom: 12px; }
+  .upi-id-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark); font-size: .78rem; color: var(--cream); margin-bottom: 14px; }
+  .upi-id-pill button { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .upi-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bill-box { background: #fbf8f2; color: #1f1c18; border-radius: 10px; padding: 26px 24px; margin-bottom: 18px; }
+  .bill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(30,28,25,.14); padding-bottom: 14px; margin-bottom: 16px; }
+  .bill-head h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 600; }
+  .bill-meta { font-size: .72rem; color: #6b6459; line-height: 1.6; text-align: right; }
+  .bill-customer { font-size: .82rem; line-height: 1.6; margin-bottom: 16px; color: #3a352d; }
+  .bill-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-bottom: 14px; }
+  .bill-table th, .bill-table td { text-align: left; padding: 8px 0; border-bottom: 1px solid rgba(30,28,25,.1); }
+  .bill-table td:last-child, .bill-table th:last-child { text-align: right; }
+  .bill-total-line { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 600; padding-top: 6px; }
+  .bill-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 640px) {
+    .upi-box { grid-template-columns: 1fr; text-align: center; }
+    .upi-qr-wrap { margin: 0 auto; }
+    .upi-actions { justify-content: center; }
+    .checkout-panel { padding: 24px 18px; }
+    .header-actions .header-cta { display: none; }
+    .cart-btn { padding: 8px 12px; font-size: .6rem; }
+  }
+  @media print {
+    body > *:not(#checkoutModal) { display: none !important; }
+    #checkoutModal { position: static; opacity: 1 !important; visibility: visible !important; padding: 0; background: #fff; }
+    #checkoutModal .modal-backdrop, #checkoutModal .modal-close, #checkoutModal .bill-actions { display: none !important; }
+    #checkoutModal .checkout-panel { box-shadow: none; border: 0; background: #fff; padding: 0; max-height: none; }
+  }
 
   /* ---------- Studio / Process (light) ---------- */
   .studio { background: var(--cream-2); color: var(--text-dark); padding: 104px 0; }
@@ -263,6 +447,16 @@
   .patron-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .2s; }
   .patron-note a:hover { color: #fff; }
   .patron-thanks { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-family: var(--font-display); font-style: italic; font-size: 1.08rem; line-height: 1.5; color: #b9b0a1; }
+  .patron-upi { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line-dark); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .patron-upi-title { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 500; line-height: 1.15; color: var(--cream); }
+  .patron-upi-title em { font-style: italic; color: var(--gold); }
+  .patron-qr-card { display: inline-flex; padding: 10px; background: #fff; border-radius: 12px; line-height: 0; box-shadow: 0 18px 44px rgba(0,0,0,.38); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .patron-qr-card:hover { transform: translateY(-2px); box-shadow: 0 24px 54px rgba(0,0,0,.46); }
+  .patron-qr-card img { display: block; width: 232px; height: 232px; }
+  .patron-upi-sub { color: #c4bcaf; max-width: 48ch; margin: 0 auto; line-height: 1.75; font-size: .84rem; text-wrap: pretty; }
+  .patron-upi-sub strong { color: var(--cream); font-weight: 500; }
+  .patron-upi .upi-id-pill { margin-bottom: 0; }
+  .patron-upi-hint { color: #9d9588; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
 
   /* ---------- About (cream) ---------- */
   .about { background: var(--cream-2); color: var(--text-dark); padding: 112px 0; }
@@ -325,6 +519,25 @@
   .footer-links a:hover { color: var(--cream); }
   .footer-links .footer-ig { color: #b9b0a1; }
   .footer-copy { font-size: .66rem; }
+  .footer-policies { width: 100%; border-top: 1px solid rgba(239,233,223,0.08); margin-top: 16px; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; }
+  .footer-policies button { background: none; border: 0; color: #8f8779; font: inherit; font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; padding: 2px 0; transition: color .2s; }
+  .footer-policies button:hover { color: var(--cream); }
+  .policy-body { font-size: .88rem; line-height: 1.72; color: #cfc7ba; display: flex; flex-direction: column; gap: 12px; }
+  .policy-body h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--cream); margin-top: 6px; }
+  .policy-body a { color: var(--gold); }
+  .rzp-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; background: rgba(216,195,160,0.07); border: 1px solid rgba(216,195,160,0.34); border-radius: 10px; margin-bottom: 18px; }
+  .rzp-box[hidden] { display: none; }
+  .rzp-box-info h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin-bottom: 3px; }
+  .rzp-box-info p { font-size: .76rem; color: #b9b0a1; margin: 0; }
+  .pay-choice-title { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-light); margin-bottom: 12px; }
+  .pay-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+  .pay-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.3); border-radius: 10px; color: var(--cream); cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
+  .pay-choice-btn:hover { background: rgba(216,195,160,0.12); border-color: var(--gold); transform: translateY(-2px); }
+  .pay-choice-btn strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--gold); }
+  .pay-choice-btn span { font-size: .76rem; line-height: 1.45; color: #b9b0a1; }
+  .pay-back-btn { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 0 0 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .pay-back-btn:hover { color: #fff; }
+  @media (max-width: 640px) { .pay-choice-grid { grid-template-columns: 1fr; } }
 
   /* ---------- Detail Modal ---------- */
   .modal { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 30px 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility .28s; }
@@ -438,11 +651,16 @@
     .btn-lg { padding: 15px 28px; }
     .hero-facts { font-size: .56rem; letter-spacing: .14em; }
     .hero-facts span + span::before { margin: 0 9px; }
-    .viewer-stage { height: 340px; padding: 22px 30px; }
-    .viewer-arrow { width: 34px; height: 34px; }
-    .viewer-foot { padding: 14px 14px 16px; }
-    .viewer-info { flex-basis: 100%; }
-    .viewer-title { font-size: 1.32rem; }
+    .hero-showcase { padding: 44px 12px 22px; }
+    .hero-lamp { margin-right: 0; width: 100px; }
+    .hero-deck-wrap { height: 330px; }
+    .hero-deck { width: 225px; height: 305px; }
+    .hero-card { padding: 8px; }
+    .hero-mat { padding: 12px; }
+    .hero-card.is-front { transform: translateX(0) scale(1); }
+    .hero-card.is-front:hover { transform: translateX(0) translateY(-2px) scale(1.01); }
+    .hero-card.is-next { transform: translateX(210px) scale(0.76); }
+    .hero-plaque { display: none; }
     .strip { padding: 56px 0; }
     .section-head { margin-bottom: 28px; gap: 16px; }
     .gallery-tools { align-items: flex-start; width: 100%; }
@@ -477,6 +695,8 @@
     .patron-amounts { gap: 8px; margin-top: 26px; }
     .amount-chip { min-width: 72px; padding: 11px 16px; font-size: .68rem; }
     .patron-thanks { font-size: 1rem; margin-top: 24px; padding-top: 18px; }
+    .patron-upi { margin-top: 24px; padding-top: 22px; gap: 12px; }
+    .patron-qr-card img { width: 216px; height: 216px; }
     .about { padding: 74px 0; }
     .about-photo { max-width: 320px; }
     .about-body p { font-size: .94rem; }
@@ -546,7 +766,10 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="#contact" class="header-cta">Inquire</a>
+    <div class="header-actions">
+      <button type="button" class="cart-btn" id="cartBtn" aria-label="Open shopping cart">Cart <span class="cart-badge" id="cartBadge">0</span></button>
+      <a href="#contact" class="header-cta">Inquire</a>
+    </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
   </div>
 </header>
@@ -586,21 +809,21 @@
         <span>Mumbai, India</span>
       </p>
     </div>
-    <div class="viewer" aria-label="Featured works viewer">
-      <div class="viewer-stage" id="viewerStage">
-        <button type="button" class="viewer-arrow prev" id="viewerPrev" aria-label="Previous featured work">&#8249;</button>
-        <img id="viewerImg" alt="Featured artwork" decoding="async" fetchpriority="high">
-        <button type="button" class="viewer-arrow next" id="viewerNext" aria-label="Next featured work">&#8250;</button>
-        <span class="viewer-count" id="viewerCount">01 / 12</span>
+    <div class="hero-showcase" aria-label="Featured works gallery wall">
+      <div class="hero-lamp" aria-hidden="true"></div>
+      <div class="hero-deck-wrap">
+        <button type="button" class="hero-nav-btn prev" id="heroPrev" aria-label="Previous featured work">&#8249;</button>
+        <div class="hero-deck" id="heroDeck"></div>
+        <button type="button" class="hero-nav-btn next" id="heroNext" aria-label="Next featured work">&#8250;</button>
       </div>
-      <div class="viewer-foot">
-        <div class="viewer-info">
-          <div class="viewer-title" id="viewerTitle"></div>
-          <div class="viewer-meta" id="viewerMeta"></div>
-        </div>
-        <div class="viewer-dots" id="viewerDots" role="group" aria-label="Choose featured work"></div>
-        <button type="button" class="viewer-open" id="viewerOpen">View Piece <span aria-hidden="true">↗</span></button>
-        <p class="viewer-desc" id="viewerDesc"></p>
+      <div class="hero-plaque" id="heroPlaque" aria-live="polite">
+        <div class="hero-plaque-artist">Aayush Shinde</div>
+        <div class="hero-plaque-title" id="plaqueTitle">Moonlit Flute, 2026</div>
+        <div class="hero-plaque-meta" id="plaqueMeta">Poster Colour on Paper</div>
+      </div>
+      <div class="hero-wall-foot">
+        <a href="#featured" class="hero-exhibition-btn">View Exhibition <span aria-hidden="true">→</span></a>
+        <span class="hero-caption" id="heroCaption">01 / 12</span>
       </div>
     </div>
   </div>
@@ -626,7 +849,7 @@
         <span class="section-tag">01 — Selected Highlights</span>
         <h2 class="section-title">Featured Works</h2>
       </div>
-      <p class="section-note">Twelve highlighted works, led by Moonlit Flute and Starlit Palace.</p>
+      <p class="section-note">Twelve highlighted works, led by Moonlit Flute and Starry Charminar.</p>
     </div>
     <div class="ed-list" id="edList"></div>
   </div>
@@ -665,7 +888,7 @@
       </div>
       <p class="section-note">Every piece is a one-of-a-kind original.</p>
     </div>
-    <p class="shop-lead reveal">Take home an original painting or drawing from the studio in Mumbai. Each work is made by hand and one of a kind — featured pieces are priced ₹900–₹1,500, and all other originals are ₹590. Every purchase starts with a simple conversation over email.</p>
+    <p class="shop-lead reveal">Take home an original painting or drawing from the studio in Mumbai. Each work is made by hand and one of a kind — featured pieces are priced ₹800–₹2,500, and all other originals are ₹590. Every purchase starts with a simple conversation over email.</p>
     <div class="shop-grid" id="shopGrid"></div>
     <div class="shop-more-wrap">
       <button type="button" class="btn btn-outline" id="shopMoreBtn">View All Originals</button>
@@ -710,6 +933,15 @@
       </div>
       <p class="patron-note" id="patronNote" role="status" aria-live="polite"></p>
       <p class="patron-thanks">With gratitude — thank you for being part of this journey.</p>
+      <div class="patron-upi" id="upiScan">
+        <h3 class="patron-upi-title">Or pay directly — <em>scan &amp; support</em></h3>
+        <a class="patron-qr-card" id="patronQrLink" href="upi://pay?pa=aayushshinde51@okaxis&amp;pn=Aayush%20Shinde" aria-label="Open a UPI app to pay Aayush Shinde — aayushshinde51@okaxis">
+          <img id="patronQrImg" src="upi-qr.png?v=2" width="480" height="480" alt="UPI QR code for Aayush Shinde — scan with any UPI app to pay aayushshinde51@okaxis">
+        </a>
+        <p class="patron-upi-sub">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM) to pay <strong>Aayush Shinde</strong> directly. Enter any amount you would like to contribute.</p>
+        <div class="upi-id-pill"><span id="patronUpiId">aayushshinde51@okaxis</span> <button type="button" class="copy-upi-btn" aria-label="Copy UPI ID aayushshinde51@okaxis">Copy UPI ID</button></div>
+        <p class="patron-upi-hint">No fees · Goes straight to the artist</p>
+      </div>
     </div>
   </div>
 </section>
@@ -805,6 +1037,12 @@
       <a class="footer-ig" href="https://www.instagram.com/aa9ushh/" target="_blank" rel="noopener noreferrer" aria-label="Aayush Shinde on Instagram — @aa9ushh (opens in a new tab)"><svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg> @aa9ushh</a>
     </nav>
     <div class="footer-copy">&copy; 2026 Aayush Shinde. All rights reserved.</div>
+    <nav class="footer-policies" aria-label="Legal &amp; Store Policies">
+      <button type="button" data-policy="privacy">Privacy Policy</button>
+      <button type="button" data-policy="terms">Terms &amp; Conditions</button>
+      <button type="button" data-policy="refund">Refund &amp; Cancellation</button>
+      <button type="button" data-policy="shipping">Shipping Policy</button>
+    </nav>
   </div>
 </footer>
 
@@ -833,10 +1071,128 @@
       <p id="modalDesc" class="modal-desc"></p>
       <dl class="modal-facts" id="modalFacts"></dl>
       <div class="modal-actions">
-        <button type="button" class="btn btn-light" id="modalInquire">Inquire About This Piece</button>
-        <button type="button" class="btn btn-outline" id="modalFull">View Full Screen</button>
+        <button type="button" class="btn btn-light" id="modalBuyNow">Buy Now</button>
+        <button type="button" class="btn btn-outline" id="modalAddCart">Add to Cart</button>
+        <button type="button" class="btn btn-text" id="modalInquire">Inquire <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-outline" id="modalFull">Full Screen</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ===== Cart Drawer ===== -->
+<div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button type="button" class="drawer-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="cart-total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button type="button" class="btn btn-light btn-lg" id="cartCheckoutBtn" style="width:100%">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UPI Checkout & Bill Modal ===== -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="checkoutBackdrop"></div>
+  <div class="checkout-panel" role="document">
+    <button type="button" class="modal-close" id="checkoutClose" aria-label="Close checkout">✕</button>
+    <div id="checkoutStepPay">
+      <div class="checkout-head">
+        <div>
+          <span class="section-tag">Checkout</span>
+          <h2 id="checkoutTitle">Complete Your Order</h2>
+        </div>
+      </div>
+      <div class="checkout-items" id="checkoutItems"></div>
+      <div id="checkoutChoice">
+        <p class="pay-choice-title">Choose a payment method</p>
+        <div class="pay-choice-grid">
+          <button type="button" class="pay-choice-btn" id="chooseUpiBtn">
+            <strong>Pay via UPI</strong>
+            <span>0% fee · Scan Aayush’s QR or copy UPI ID &amp; enter the exact amount</span>
+          </button>
+          <button type="button" class="pay-choice-btn" id="chooseRzpBtn">
+            <strong>Pay via Razorpay</strong>
+            <span>Cards, UPI, Netbanking &amp; Wallets — automatic payment confirmation</span>
+          </button>
+        </div>
+      </div>
+      <div id="checkoutMethodWrap" hidden>
+        <button type="button" class="pay-back-btn" id="payBackBtn">← Change Payment Method</button>
+        <div class="rzp-box" id="rzpBox" hidden>
+          <div class="rzp-box-info">
+            <h3>Pay <span id="rzpAmountText">₹0</span> via Razorpay</h3>
+            <p>Enter your details below, then tap Pay via Razorpay to complete payment.</p>
+          </div>
+        </div>
+        <div class="upi-box" id="upiBox" hidden>
+          <div class="upi-qr-wrap"><img id="upiQrImg" src="upi-qr.png?v=2" width="480" height="480" alt="UPI QR code for Aayush Shinde — scan to pay aayushshinde51@okaxis" decoding="async"></div>
+          <div class="upi-details">
+            <h3>Pay <span id="upiAmountText">₹0</span> via UPI</h3>
+            <p>Scan this QR code or copy the UPI ID below, then <strong>enter <span id="upiAmountInline">₹0</span> manually</strong> in your UPI app.</p>
+            <div class="upi-id-pill"><span id="upiIdDisplay"></span> <button type="button" id="copyUpiBtn" class="copy-upi-btn">Copy UPI ID</button></div>
+          </div>
+        </div>
+        <form id="checkoutForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="chkName">Full Name</label>
+              <input id="chkName" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="chkPhone">WhatsApp / Phone <span>(or Email below)</span></label>
+              <input id="chkPhone" type="tel" placeholder="+91 98XXXXXXXX">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="chkEmail">Email <span>(for bill, if no phone)</span></label>
+              <input id="chkEmail" type="email" placeholder="you@example.com">
+            </div>
+            <div class="field" id="chkUtrWrap">
+              <label for="chkUtr">UPI Reference / UTR <span>(optional)</span></label>
+              <input id="chkUtr" type="text" placeholder="12-digit transaction ID">
+            </div>
+          </div>
+          <div class="field" id="chkAddressWrap">
+            <label for="chkAddress">Shipping Address</label>
+            <textarea id="chkAddress" rows="2" placeholder="House / Street, City, State, PIN Code" required></textarea>
+          </div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-light btn-lg" id="checkoutSubmitBtn">I've Paid — Generate Bill</button>
+          </div>
+          <p class="form-status" id="chkStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div id="checkoutStepBill" hidden>
+      <div class="bill-box" id="billPrintArea"></div>
+      <div class="bill-actions">
+        <button type="button" class="btn btn-light" id="billPrintBtn">Print / Save PDF Bill</button>
+        <a class="btn btn-outline" id="billWaBtn" href="#" target="_blank" rel="noopener noreferrer">Send Bill on WhatsApp ↗</a>
+        <a class="btn btn-outline" id="billEmailBtn" href="#">Send Bill via Email ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Store Policy Modal ===== -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="policyBackdrop"></div>
+  <div class="checkout-panel" role="document">
+    <button type="button" class="modal-close" id="policyClose" aria-label="Close policy">✕</button>
+    <div class="checkout-head">
+      <div>
+        <span class="section-tag">Aayush Shinde Art · Mumbai</span>
+        <h2 id="policyTitle">Store Policy</h2>
+      </div>
+    </div>
+    <div class="policy-body" id="policyBody"></div>
   </div>
 </div>
 
@@ -862,6 +1218,12 @@
     email: "aayushshinde51@gmail.com",
     instagramHandle: "@aa9ushh",
     instagramUrl: "https://www.instagram.com/aa9ushh/",
+    upiId: "aayushshinde51@okaxis",
+    upiName: "Aayush Shinde",
+    /* Razorpay keys are NOT stored in this file. The Key ID and Key Secret live only in
+       server environment variables (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) and are used by
+       /api/create-order and /api/verify-payment. The Key ID is handed to the browser by the
+       create-order endpoint only when a payment is started. */
     /* Patron / support link.
        Paste a real donation or payment-page URL (Razorpay, Instamojo, Stripe Payment Link, etc.)
        between the quotes below to activate the "Become a Patron" button.
@@ -903,35 +1265,35 @@
      cat: Paintings / Ink / Sketches / Mixed Media — used by the gallery filters.
      Set `available: false` on a piece when it sells to mark it as Sold. */
   const WORKS = {
-    0:  { title:"Solar Bloom", tier:"Featured", cat:"Ink", medium:"Ink on Paper", price:"₹1,200", desc:"A striking portrait where one eye opens into a radiant sun — seeing turns to blooming." },
-    1:  { title:"Two Silences", tier:"Sketches", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"Two pencil portraits of the same girl on toned paper — one face, two quiet moods." },
-    2:  { title:"Scatterbrain", tier:"Sketches", cat:"Sketches", medium:"Pencil & Ink on Paper", price:"₹590", desc:"A restless collage of floating figures, a goggled girl, a smoker and a bold “XO”." },
-    3:  { title:"Two Gazes", tier:"Sketches", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"A single eye study beside an old bearded face — two ways of looking back." },
-    4:  { title:"Breathless", tier:"Selected", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"A low-angle, heavily shaded portrait with parted lips and braids — intense and intimate." },
-    5:  { title:"Palm of the Eye", tier:"Sketches", cat:"Sketches", medium:"Pencil & Ink on Paper", price:"₹590", desc:"A playful sketch page: an eye in a palm, a peeking face, a bowl, a star and a note." },
-    6:  { title:"Passersby", tier:"Sketches", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"Three faces on tan paper — brief, candid studies of strangers who linger." },
-    7:  { title:"Voyager", tier:"Sketches", cat:"Sketches", medium:"Pencil & Ink on Paper", price:"₹590", desc:"A young man’s profile, a searching eye and a goggled character share one page." },
-    8:  { title:"Field Notes", tier:"Sketches", cat:"Sketches", medium:"Pencil & Ink on Paper", price:"₹590", desc:"An eye, a bird in hand, a flower-haired girl and a geometric profile — pencil notes." },
-    9:  { title:"Almost Grown", tier:"Selected", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"Two young figures in pencil — a varsity jacket and a curly-haired kid looking up." },
-    10: { title:"The Regulars", tier:"Selected", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"A moustached retro gentleman and a sunglasses-wearing character with locs." },
-    11: { title:"Kindred", tier:"Selected", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"Two friends in soft pencil — an easy silence shared, signed simply “Aayush!”" },
-    12: { title:"The Beloved", tier:"Selected", cat:"Mixed Media", medium:"Mixed Media on Paper", price:"₹590", desc:"An ornate woman with dove, halo and traditional Indian jewellery — serene and devotional." },
-    13: { title:"The Purple Grove", tier:"Featured", cat:"Paintings", medium:"Acrylic on Canvas", price:"₹1,500", desc:"A quiet house among green bushes and violet trees under a clear blue sky." },
-    14: { title:"Blue Cap, Red Lips", tier:"Selected", cat:"Mixed Media", medium:"Mixed Media on Paper", price:"₹590", desc:"Two pop-style portraits: a blonde with crimson lips and a girl in a blue cap and glasses." },
-    15: { title:"Smoke & Statues", tier:"Sketches", cat:"Ink", medium:"Ink on Paper", price:"₹590", desc:"A haloed statue, a smoking man, a horse, an eye and a fox — an ink page of contrasts." },
-    16: { title:"Checkered Violet", tier:"Featured", cat:"Paintings", medium:"Acrylic on Canvas", price:"₹900", desc:"A bold violet-and-yellow checkerboard exploring rhythm, colour and contrast." },
+    0:  { title:"Solar Bloom", tier:"Featured", cat:"Ink", medium:"Ink on Paper", price:"₹2,500", desc:"A striking portrait where one eye opens into a radiant sun — seeing turns to blooming." },
+    1:  { title:"Two Silences", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"Two pencil portraits of the same girl on toned paper — one face, two quiet moods." },
+    2:  { title:"Scatterbrain", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A restless collage of floating figures, a goggled girl, a smoker and a bold “XO”." },
+    3:  { title:"Two Gazes", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A single eye study beside an old bearded face — two ways of looking back." },
+    4:  { title:"Breathless", tier:"Selected", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A low-angle, heavily shaded portrait with parted lips and braids — intense and intimate." },
+    5:  { title:"Palm of the Eye", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A playful sketch page: an eye in a palm, a peeking face, a bowl, a star and a note." },
+    6:  { title:"Passersby", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"Three faces on tan paper — brief, candid studies of strangers who linger." },
+    7:  { title:"Voyager", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A young man’s profile, a searching eye and a goggled character share one page." },
+    8:  { title:"Field Notes", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"An eye, a bird in hand, a flower-haired girl and a geometric profile — pencil notes." },
+    9:  { title:"Almost Grown", tier:"Selected", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"Two young figures in pencil — a varsity jacket and a curly-haired kid looking up." },
+    10: { title:"The Regulars", tier:"Selected", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A moustached retro gentleman and a sunglasses-wearing character with locs." },
+    11: { title:"Kindred", tier:"Selected", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"Two friends in soft pencil — an easy silence shared, signed simply “Aayush!”." },
+    12: { title:"The Beloved", tier:"Selected", cat:"Mixed Media", medium:"Sketch", price:"₹590", desc:"An ornate woman with dove, halo and traditional Indian jewellery — serene and devotional." },
+    13: { title:"The Purple Grove", tier:"Featured", cat:"Paintings", medium:"Water Colour on Paper", price:"₹800", desc:"A quiet house among green bushes and violet trees under a clear blue sky." },
+    14: { title:"Blue Cap, Red Lips", tier:"Selected", cat:"Mixed Media", medium:"Sketch", price:"₹590", desc:"Two pop-style portraits: a blonde with crimson lips and a girl in a blue cap and glasses." },
+    15: { title:"Smoke & Statues", tier:"Sketches", cat:"Ink", medium:"Sketch", price:"₹590", desc:"A haloed statue, a smoking man, a horse, an eye and a fox — an ink page of contrasts." },
+    16: { title:"Checkered Violet", tier:"Featured", cat:"Paintings", medium:"Watercolor on Paper", price:"₹900", desc:"A bold violet-and-yellow checkerboard exploring rhythm, colour and contrast." },
     17: { title:"Seraph", tier:"Featured", cat:"Ink", medium:"Ink on Paper", price:"₹1,200", desc:"An inked angel wrapped in her own wings, arms crossed — serene, guarded and graceful." },
-    18: { title:"Moonlit Flute", tier:"Featured", cat:"Paintings", medium:"Acrylic on Canvas", price:"₹1,500", desc:"Krishna plays a moonlit melody beneath a peacock crown, surrounded by blossoms." },
-    19: { title:"Crimson Roots", tier:"Featured", cat:"Paintings", medium:"Acrylic on Canvas", price:"₹900", desc:"Crimson roots tangle across a black field, anchored by a single band of yellow." },
+    18: { title:"Moonlit Flute", tier:"Featured", cat:"Paintings", medium:"Poster Colour on Paper", price:"₹1,500", desc:"Krishna plays a moonlit melody beneath a peacock crown, surrounded by blossoms." },
+    19: { title:"Crimson Roots", tier:"Featured", cat:"Paintings", medium:"Poster Colour on Paper", price:"₹900", desc:"Crimson roots tangle across a black field, anchored by a single band of yellow." },
     20: { title:"Nightshade", tier:"Featured", cat:"Ink", medium:"Ink on Paper", price:"₹1,000", desc:"A tall, shadowed figure with clawed arms raised — part guardian, part beautiful nightmare." },
-    21: { title:"Starlit Palace", tier:"Featured", cat:"Paintings", medium:"Acrylic on Canvas", price:"₹1,500", desc:"A white palace rises beneath a swirling, star-filled sky — a dreamlike kingdom." },
-    22: { title:"Fear Eats the Soul", tier:"Sketches", cat:"Sketches", medium:"Graphite & Ink on Paper", price:"₹590", desc:"Pencil faces surround the hand-lettered phrase “FEAR EATS THE SOUL” — a raw study." },
-    23: { title:"Consistency Creates Identity", tier:"Sketches", cat:"Sketches", medium:"Graphite & Ink on Paper", price:"₹590", desc:"A cat, faces and hands circle the motto “Consistency creates Identity”." },
-    24: { title:"Unspoken", tier:"Sketches", cat:"Sketches", medium:"Graphite on Paper", price:"₹590", desc:"One face hides behind its hands; another stares ahead, lined and stern." },
+    21: { title:"Starry Charminar", tier:"Featured", cat:"Paintings", medium:"Poster Colour on Paper", price:"₹1,500", desc:"Charminar rises beneath a swirling, star-filled sky — a fusion of starry nights and Charminar." },
+    22: { title:"Fear Eats the Soul", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"Pencil faces surround the hand-lettered phrase “FEAR EATS THE SOUL” — a raw study." },
+    23: { title:"Consistency Creates Identity", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A cat, faces and hands circle the motto “Consistency creates Identity”." },
+    24: { title:"Unspoken", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"One face hides behind its hands; another stares ahead, lined and stern." },
     25: { title:"Marigold Dusk", tier:"Featured", cat:"Paintings", medium:"Watercolour on Paper", price:"₹1,500", desc:"A golden pavilion glows at sunset as birds take flight — watercolour warmth at day’s end." },
-    26: { title:"The Whisper", tier:"Featured", cat:"Mixed Media", medium:"Mixed Media on Paper", price:"₹1,200", desc:"A tender Radha–Krishna moment beneath a tree, where a secret leans close in colour." },
-    27: { title:"Never Easily Defined", tier:"Sketches", cat:"Sketches", medium:"Pencil & Ink on Paper", price:"₹590", desc:"A face, a bow, an elephant and a reader beside a Kafka quote — hard to pin down." },
-    28: { title:"Bombay Album", tier:"Featured", cat:"Paintings", medium:"Watercolour & Ink on Paper", price:"₹1,200", desc:"Fragments of the city: a red headscarf profile, cutting chai, a blue house, an auto-rickshaw." },
+    26: { title:"Bal Hanuman", tier:"Featured", cat:"Paintings", medium:"Poster Colour on Paper", price:"₹1,200", desc:"A tender Bal Hanuman moment beneath a tree, where a secret leans close in colour." },
+    27: { title:"Never Easily Defined", tier:"Sketches", cat:"Sketches", medium:"Sketch", price:"₹590", desc:"A face, a bow, an elephant and a reader beside a Kafka quote — hard to pin down." },
+    28: { title:"Bombay Album", tier:"Featured", cat:"Paintings", medium:"Watercolour & Ink on Paper", price:"₹1,200", desc:"Fragments of the city: a red headscarf profile, coffee, a blue house, an auto-rickshaw." },
     29: { title:"Corner Coffee", tier:"Featured", cat:"Paintings", medium:"Watercolour on Paper", price:"₹1,200", desc:"A rustic roadside coffee stall in loose watercolour, complete with a hand-lettered sign." }
   };
 
@@ -960,6 +1322,8 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const pad2 = n => String(n).padStart(2, "0");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const parsePrice = p => Number(String(p || "0").replace(/[^0-9.]/g, "")) || 0;
+  const formatINR = n => "₹" + Number(n).toLocaleString("en-IN");
   const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const pic = (a, alt) => `<picture><source srcset="${esc(a.webp)}" type="image/webp"><img src="${esc(a.src)}" alt="${esc(alt || a.title)}" loading="lazy" decoding="async"></picture>`;
@@ -994,48 +1358,52 @@
   $("#mobileClose").addEventListener("click", () => { setMenu(false); $("#menuToggle").focus({ preventScroll: true }); });
   $$("#mobileNav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 
-  /* ================= HERO VIEWER ================= */
-  const viewerStage = $("#viewerStage"), viewerImg = $("#viewerImg"),
-        viewerTitle = $("#viewerTitle"), viewerMeta = $("#viewerMeta"), viewerDesc = $("#viewerDesc"),
-        viewerCount = $("#viewerCount"), viewerDots = $("#viewerDots"),
-        viewerOpen = $("#viewerOpen");
-  let viewerIdx = 0, vSwiped = false, vStartX = 0, vStartY = 0;
+  /* ================= HERO SHOWCASE (STACKED SLIDER) ================= */
+  const heroDeck = $("#heroDeck"), heroCaption = $("#heroCaption");
+  let heroIdx = 0, heroStartX = 0, heroStartY = 0;
 
-  function setViewer(i) {
-    viewerIdx = (i + featuredWorks.length) % featuredWorks.length;
-    const a = featuredWorks[viewerIdx];
-    setImgSource(viewerImg, a);
-    viewerImg.alt = a.title + " — " + a.medium;
-    viewerTitle.textContent = a.title;
-    viewerDesc.textContent = a.desc;
-    viewerMeta.textContent = a.year + " · " + a.medium + " · " + a.tier;
-    viewerCount.textContent = pad2(viewerIdx + 1) + " / " + pad2(featuredWorks.length);
-    viewerStage.style.background = a.bg;
-    if (!prefersReduced()) { viewerImg.classList.remove("swap"); void viewerImg.offsetWidth; viewerImg.classList.add("swap"); }
-    viewerDots.innerHTML = featuredWorks.map((w, j) =>
-      `<button type="button" class="viewer-dot${j === viewerIdx ? " active" : ""}" data-i="${j}" aria-label="${esc("Show " + w.title)}"${j === viewerIdx ? ' aria-current="true"' : ""}></button>`).join("");
+  heroDeck.innerHTML = featuredWorks.map((a, i) => `
+    <button type="button" class="hero-card" data-idx="${i}" aria-label="${esc("Featured work: " + a.title)}">
+      <span class="hero-mat">
+        <picture><source srcset="${esc(a.webp)}" type="image/webp"><img src="${esc(a.src)}" alt="${esc(a.title)}" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"></picture>
+      </span>
+    </button>`).join("");
+
+  function updateHeroDeck(nextIdx) {
+    const len = featuredWorks.length;
+    heroIdx = (nextIdx + len) % len;
+    const cards = $$(".hero-card", heroDeck);
+    cards.forEach((c, i) => {
+      const diff = (i - heroIdx + len) % len;
+      c.classList.toggle("is-front", diff === 0);
+      c.classList.toggle("is-next", diff === 1);
+      c.classList.toggle("is-prev", diff === len - 1);
+      c.setAttribute("tabindex", diff === 0 ? "0" : "-1");
+    });
+    const cur = featuredWorks[heroIdx];
+    $("#plaqueTitle").textContent = cur.title + ", " + cur.year;
+    $("#plaqueMeta").textContent = cur.medium + " · " + cur.price;
+    heroCaption.textContent = pad2(heroIdx + 1) + " / " + pad2(len);
   }
-  $("#viewerPrev").addEventListener("click", () => setViewer(viewerIdx - 1));
-  $("#viewerNext").addEventListener("click", () => setViewer(viewerIdx + 1));
-  viewerDots.addEventListener("click", e => {
-    const b = e.target.closest(".viewer-dot");
-    if (b) setViewer(+b.dataset.i);
+  $("#heroPrev").addEventListener("click", () => updateHeroDeck(heroIdx - 1));
+  $("#heroNext").addEventListener("click", () => updateHeroDeck(heroIdx + 1));
+  heroDeck.addEventListener("click", e => {
+    const card = e.target.closest(".hero-card");
+    if (!card) return;
+    const i = +card.dataset.idx;
+    if (i === heroIdx) openModal(featuredWorks[i].id, featuredWorks);
+    else updateHeroDeck(i);
   });
-  viewerOpen.addEventListener("click", () => openModal(featuredWorks[viewerIdx].id, featuredWorks));
-  viewerImg.addEventListener("click", () => { if (!vSwiped) openModal(featuredWorks[viewerIdx].id, featuredWorks); });
-  viewerStage.addEventListener("touchstart", e => {
-    vSwiped = false;
-    vStartX = e.changedTouches[0].screenX;
-    vStartY = e.changedTouches[0].screenY;
+  heroDeck.addEventListener("touchstart", e => {
+    heroStartX = e.changedTouches[0].screenX;
+    heroStartY = e.changedTouches[0].screenY;
   }, { passive: true });
-  viewerStage.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].screenX - vStartX;
-    const dy = e.changedTouches[0].screenY - vStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      vSwiped = true;
-      setViewer(viewerIdx + (dx < 0 ? 1 : -1));
-    }
+  heroDeck.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].screenX - heroStartX;
+    const dy = e.changedTouches[0].screenY - heroStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) updateHeroDeck(heroIdx + (dx < 0 ? 1 : -1));
   }, { passive: true });
+  updateHeroDeck(0);
 
   /* ================= FEATURED EDITORIAL ROWS ================= */
   const edList = $("#edList");
@@ -1053,13 +1421,17 @@
         <p class="ed-price">${a.available ? esc(a.price) + " · Original" : "Sold"}</p>
         <div class="ed-actions">
           <button type="button" class="btn btn-outline" data-view="${a.id}">View Piece</button>
-          ${a.available ? `<button type="button" class="btn btn-text" data-inquire="${a.id}">Inquire <span aria-hidden="true">→</span></button>` : ""}
+          ${a.available ? `<button type="button" class="btn btn-light" data-buy="${a.id}">Buy Now</button><button type="button" class="btn btn-outline" data-cart="${a.id}">Add to Cart</button><button type="button" class="btn btn-text" data-inquire="${a.id}">Inquire <span aria-hidden="true">→</span></button>` : ""}
         </div>
       </div>
     </article>`).join("");
   edList.addEventListener("click", e => {
     const v = e.target.closest("[data-view]");
     if (v) { openModal(+v.dataset.view, featuredWorks); return; }
+    const b = e.target.closest("[data-buy]");
+    if (b) { openCheckout([+b.dataset.buy]); return; }
+    const c = e.target.closest("[data-cart]");
+    if (c) { toggleCartItem(+c.dataset.cart); return; }
     const q = e.target.closest("[data-inquire]");
     if (q) inquireArtwork(+q.dataset.inquire);
   });
@@ -1125,7 +1497,11 @@
           <span class="shop-desc">${esc(a.desc)}</span>
           <span class="shop-price">${available ? esc(a.price) : "Sold"}<small>${available ? "One of a kind" : "Original"}</small></span>
           ${available
-            ? `<button type="button" class="shop-buy" data-inquire="${a.id}">Inquire <span aria-hidden="true">→</span></button>`
+            ? `<div class="shop-actions">
+                <button type="button" class="shop-buy" data-buy="${a.id}">Buy Now</button>
+                <button type="button" class="shop-add${cart.includes(a.id) ? " in-cart" : ""}" data-cart="${a.id}">${cart.includes(a.id) ? "In Cart ✓" : "Add to Cart"}</button>
+                <button type="button" class="shop-inq-link" data-inquire="${a.id}">Inquire →</button>
+              </div>`
             : `<span class="shop-sold-note">This piece has found a home.</span>`}
         </div>
       </article>`;
@@ -1146,6 +1522,10 @@
   shopGrid.addEventListener("click", e => {
     const v = e.target.closest("[data-view]");
     if (v) { openModal(+v.dataset.view, originals); return; }
+    const buy = e.target.closest("[data-buy]");
+    if (buy) { openCheckout([+buy.dataset.buy]); return; }
+    const add = e.target.closest("[data-cart]");
+    if (add) { toggleCartItem(+add.dataset.cart); return; }
     const b = e.target.closest("[data-inquire]");
     if (b) inquireArtwork(+b.dataset.inquire);
   });
@@ -1303,8 +1683,10 @@
       patronNote.textContent = "Opening the contribution page in a new tab — thank you for supporting the journey.";
       return;
     }
-    patronRevealed = true;
-    showPatronEmailNote(amount);
+    patronRevealed = false;
+    patronNote.className = "patron-note";
+    patronNote.textContent = "";
+    openPatronCheckout(amount);
   });
 
   /* ================= DETAIL MODAL ================= */
@@ -1337,6 +1719,10 @@
     const inq = $("#modalInquire");
     inq.hidden = !a.available;
     inq.disabled = !a.available;
+    const buy = $("#modalBuyNow"), add = $("#modalAddCart");
+    buy.hidden = !a.available; buy.disabled = !a.available;
+    add.hidden = !a.available; add.disabled = !a.available;
+    add.textContent = cart.includes(a.id) ? "In Cart ✓" : "Add to Cart";
     const stage = $("#modalStage");
     stage.setAttribute("aria-label", "View " + a.title + " full screen");
     if (!prefersReduced()) { stage.classList.remove("swap"); void stage.offsetWidth; stage.classList.add("swap"); }
@@ -1375,7 +1761,372 @@
   $("#modalNext").addEventListener("click", () => stepModal(1));
   $("#modalStage").addEventListener("click", openLightbox);
   $("#modalFull").addEventListener("click", openLightbox);
+  $("#modalBuyNow").addEventListener("click", () => { const a = modalList[modalIndex]; if (a) { closeModal({ restoreFocus: false }); openCheckout([a.id]); } });
+  $("#modalAddCart").addEventListener("click", () => { const a = modalList[modalIndex]; if (a) { toggleCartItem(a.id); $("#modalAddCart").textContent = cart.includes(a.id) ? "In Cart ✓" : "Add to Cart"; } });
   $("#modalInquire").addEventListener("click", () => { const a = modalList[modalIndex]; if (a) inquireArtwork(a.id); });
+
+  /* ================= CART & UPI CHECKOUT ================= */
+  const CART_KEY = "aayush_art_cart";
+  let cart = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    if (Array.isArray(saved)) cart = saved.filter(id => byId[id] && byId[id].available);
+  } catch {}
+  const cartDrawer = $("#cartDrawer"), cartBody = $("#cartBody"), cartFoot = $("#cartFoot"), cartBadge = $("#cartBadge");
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+    cartBadge.textContent = String(cart.length);
+  }
+  function renderCart() {
+    saveCart();
+    if (!cart.length) {
+      cartBody.innerHTML = `<p class="cart-empty">Your cart is empty. Add any original artwork from the Shop or Gallery to pay together via UPI.</p>`;
+      cartFoot.hidden = true;
+      return;
+    }
+    cartFoot.hidden = false;
+    const items = cart.map(id => byId[id]).filter(Boolean);
+    const total = items.reduce((s, a) => s + parsePrice(a.price), 0);
+    cartBody.innerHTML = items.map(a => `
+      <div class="cart-item">
+        <img src="${esc(a.webp)}" alt="${esc(a.title)}">
+        <div>
+          <div class="cart-item-title">${esc(a.title)}</div>
+          <div class="cart-item-meta">${esc(a.medium)}</div>
+          <div class="cart-item-price">${esc(a.price)}</div>
+        </div>
+        <button type="button" class="cart-remove" data-remove-cart="${a.id}" aria-label="Remove ${esc(a.title)}">✕</button>
+      </div>`).join("");
+    $("#cartTotal").textContent = formatINR(total);
+  }
+  function toggleCartItem(id) {
+    const idx = cart.indexOf(id);
+    if (idx >= 0) cart.splice(idx, 1);
+    else cart.push(id);
+    renderCart();
+    renderShop();
+    if (idx < 0) setCartOpen(true);
+  }
+  function setCartOpen(open) {
+    cartDrawer.classList.toggle("active", open);
+    cartDrawer.setAttribute("aria-hidden", String(!open));
+    syncScrollLock();
+  }
+  $("#cartBtn").addEventListener("click", () => setCartOpen(true));
+  $("#cartClose").addEventListener("click", () => setCartOpen(false));
+  $("#cartBackdrop").addEventListener("click", () => setCartOpen(false));
+  cartBody.addEventListener("click", e => {
+    const r = e.target.closest("[data-remove-cart]");
+    if (r) { cart = cart.filter(x => x !== +r.dataset.removeCart); renderCart(); renderShop(); }
+  });
+  $("#cartCheckoutBtn").addEventListener("click", () => {
+    if (!cart.length) return;
+    setCartOpen(false);
+    openCheckout(cart.slice());
+  });
+
+  const checkoutModal = $("#checkoutModal"), checkoutStepPay = $("#checkoutStepPay"), checkoutStepBill = $("#checkoutStepBill");
+  let checkoutIds = [], currentOrder = null;
+
+  function openCheckout(ids) {
+    checkoutIds = ids.filter(id => byId[id] && byId[id].available);
+    if (!checkoutIds.length) return;
+    const items = checkoutIds.map(id => byId[id]);
+    const total = items.reduce((s, a) => s + parsePrice(a.price), 0);
+    const orderId = "AS-" + Date.now().toString().slice(-6);
+    currentOrder = { orderId, items, total, isPatron: false };
+    $("#checkoutTitle").textContent = "Complete Your Order";
+    $("#chkAddressWrap").hidden = false;
+    renderCheckoutModal(orderId, items, total, "Order " + orderId);
+  }
+  function openPatronCheckout(amount) {
+    checkoutIds = [];
+    const orderId = "PATRON-" + Date.now().toString().slice(-6);
+    const items = [{ title: "Artist Patron Contribution", medium: "Support Aayush Shinde's Art", price: formatINR(amount) }];
+    currentOrder = { orderId, items, total: amount, isPatron: true };
+    $("#checkoutTitle").textContent = "Support the Art";
+    $("#chkAddressWrap").hidden = true;
+    renderCheckoutModal(orderId, items, amount, "Patron " + orderId);
+  }
+  let selectedPayMethod = null, razorpayBusy = false;
+  function setCheckoutStatus(msg, isError) {
+    const el = $("#chkStatus");
+    el.className = "form-status" + (msg && isError ? " is-error" : "");
+    el.textContent = msg || "";
+  }
+  function selectPayMethod(method) {
+    selectedPayMethod = method;
+    const hasMethod = method === "upi" || method === "razorpay";
+    $("#checkoutChoice").hidden = hasMethod;
+    $("#checkoutMethodWrap").hidden = !hasMethod;
+    $("#upiBox").hidden = method !== "upi";
+    $("#rzpBox").hidden = method !== "razorpay";
+    $("#chkUtrWrap").hidden = method !== "upi";
+    $("#checkoutSubmitBtn").textContent = method === "razorpay"
+      ? "Pay " + formatINR(currentOrder ? currentOrder.total : 0) + " via Razorpay ↗"
+      : "I've Paid — Generate Bill";
+    $("#chkStatus").textContent = "";
+  }
+  $("#chooseUpiBtn").addEventListener("click", () => selectPayMethod("upi"));
+  $("#chooseRzpBtn").addEventListener("click", () => selectPayMethod("razorpay"));
+  $("#payBackBtn").addEventListener("click", () => selectPayMethod(null));
+
+  function renderCheckoutModal(orderId, items, total, note) {
+    $("#checkoutItems").innerHTML = items.map(a =>
+      `<div class="checkout-item-line"><span>${esc(a.title)} (${esc(a.medium)})</span><span>${esc(a.price)}</span></div>`
+    ).join("") + `<div class="checkout-item-line total"><span>Total Payable</span><span>${formatINR(total)}</span></div>`;
+
+    const amtFormatted = formatINR(total);
+    $("#upiAmountText").textContent = amtFormatted;
+    $("#upiAmountInline").textContent = amtFormatted;
+    $("#upiIdDisplay").textContent = CONFIG.upiId;
+    $("#rzpAmountText").textContent = amtFormatted;
+    selectPayMethod("upi");
+
+    checkoutStepPay.hidden = false;
+    checkoutStepBill.hidden = true;
+    checkoutModal.classList.add("active");
+    checkoutModal.setAttribute("aria-hidden", "false");
+    syncScrollLock();
+  }
+  function closeCheckout() {
+    checkoutModal.classList.remove("active");
+    checkoutModal.setAttribute("aria-hidden", "true");
+    syncScrollLock();
+  }
+  $("#checkoutClose").addEventListener("click", closeCheckout);
+  $("#checkoutBackdrop").addEventListener("click", closeCheckout);
+  function flashCopied(btn) {
+    const label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    btn.textContent = "Copied!";
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => { btn.textContent = label; }, 1800);
+  }
+  function copyUpiText(text, btn) {
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        flashCopied(btn);
+        return ok;
+      } catch { return false; }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => flashCopied(btn), fallback);
+    } else fallback();
+  }
+  $$(".copy-upi-btn").forEach(btn => btn.addEventListener("click", () => copyUpiText(CONFIG.upiId, btn)));
+  const patronUpiIdEl = $("#patronUpiId"), patronQrLinkEl = $("#patronQrLink");
+  if (patronUpiIdEl) patronUpiIdEl.textContent = CONFIG.upiId;
+  if (patronQrLinkEl) patronQrLinkEl.href = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) + "&pn=" + encodeURIComponent(CONFIG.upiName);
+
+  function readCheckoutCustomer() {
+    const name = $("#chkName").value.trim(), phone = $("#chkPhone").value.trim(),
+          email = $("#chkEmail").value.trim(), utr = $("#chkUtr").value.trim(),
+          address = $("#chkAddress").value.trim();
+    const { isPatron } = currentOrder;
+    const status = $("#chkStatus");
+    if (!name || (!isPatron && !address) || (!phone && !email)) {
+      status.className = "form-status is-error";
+      status.textContent = isPatron
+        ? "Please enter your name and at least a phone/WhatsApp number or email."
+        : "Please enter your name, shipping address, and at least a phone/WhatsApp number or email.";
+      return null;
+    }
+    status.textContent = "";
+    return { name, phone, email, utr, address };
+  }
+
+  function renderOrderBill({ name, phone, email, address, refId, method }) {
+    const { orderId, items, total, isPatron } = currentOrder;
+    const dateStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    $("#billPrintArea").innerHTML = `
+      <div class="bill-head">
+        <div>
+          <h3>Aayush Shinde Art</h3>
+          <div style="font-size:.76rem;color:#6b6459;">${isPatron ? "Patron Support Receipt" : "Original Artwork Receipt"}</div>
+        </div>
+        <div class="bill-meta">
+          <div><strong>Order:</strong> ${esc(orderId)}</div>
+          <div><strong>Date:</strong> ${esc(dateStr)}</div>
+          <div><strong>Method:</strong> ${esc(method)}</div>
+          ${refId ? `<div><strong>Ref / ID:</strong> ${esc(refId)}</div>` : ""}
+        </div>
+      </div>
+      <div class="bill-customer">
+        <strong>${isPatron ? "Supporter:" : "Billed &amp; Shipped To:"}</strong><br>
+        ${esc(name)}<br>
+        ${phone ? "Phone/WhatsApp: " + esc(phone) + "<br>" : ""}
+        ${email ? "Email: " + esc(email) + "<br>" : ""}
+        ${!isPatron && address ? esc(address) : ""}
+      </div>
+      <table class="bill-table">
+        <thead><tr><th>${isPatron ? "Contribution" : "Artwork"}</th><th>${isPatron ? "Note" : "Medium"}</th><th>Amount</th></tr></thead>
+        <tbody>${items.map(a => `<tr><td>${esc(a.title)}</td><td>${esc(a.medium)}</td><td>${esc(a.price)}</td></tr>`).join("")}</tbody>
+      </table>
+      <div class="bill-total-line"><span>Total Paid (${esc(method)})</span><span>${formatINR(total)}</span></div>
+    `;
+
+    const summary = `Order ${orderId} — Aayush Shinde Art\nMethod: ${method}\nName: ${name}\n${phone ? "Phone: " + phone + "\n" : ""}${email ? "Email: " + email + "\n" : ""}${!isPatron && address ? "Address: " + address + "\n" : ""}${refId ? "Payment Ref: " + refId + "\n" : ""}\nItems:\n` +
+      items.map(a => `- ${a.title} (${a.price})`).join("\n") + `\nTotal: ${formatINR(total)}`;
+
+    const waDigits = phone.replace(/\D/g, "");
+    const waTarget = waDigits.length >= 10 ? (waDigits.length === 10 ? "91" + waDigits : waDigits) : "";
+    $("#billWaBtn").href = `https://wa.me/${waTarget}?text=${encodeURIComponent(summary)}`;
+    const mailTo = email ? `${email},${CONFIG.email}` : CONFIG.email;
+    $("#billEmailBtn").href = `mailto:${mailTo}?subject=${encodeURIComponent("Bill & Order " + orderId + " — Aayush Shinde Art")}&body=${encodeURIComponent(summary)}`;
+
+    cart = cart.filter(id => !checkoutIds.includes(id));
+    renderCart();
+    renderShop();
+    checkoutStepPay.hidden = true;
+    checkoutStepBill.hidden = false;
+  }
+
+  $("#checkoutForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const customer = readCheckoutCustomer();
+    if (!customer) return;
+    if (selectedPayMethod === "razorpay") {
+      if (razorpayBusy) return;
+      const submitBtn = $("#checkoutSubmitBtn");
+      if (typeof window.Razorpay !== "function") {
+        setCheckoutStatus("Razorpay checkout is still loading — please check your connection and try again in a moment.", true);
+        return;
+      }
+      const { orderId, total, isPatron } = currentOrder;
+      razorpayBusy = true;
+      submitBtn.disabled = true;
+      setCheckoutStatus("Creating a secure payment order…");
+      let order;
+      try {
+        const res = await fetch("/api/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount: Math.round(total * 100), currency: "INR", receipt: orderId })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.order_id || !data.key_id) throw new Error(data.error || "Could not start the payment. Please try again.");
+        order = data;
+      } catch (err) {
+        razorpayBusy = false;
+        submitBtn.disabled = false;
+        setCheckoutStatus(err.message || "Could not start the payment. Please try again.", true);
+        return;
+      }
+      const finish = () => { razorpayBusy = false; submitBtn.disabled = false; };
+      const rzp = new window.Razorpay({
+        key: order.key_id,
+        order_id: order.order_id,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "Aayush Shinde Art",
+        description: isPatron ? "Patron Support (" + orderId + ")" : "Artwork Order " + orderId,
+        prefill: { name: customer.name, email: customer.email, contact: customer.phone },
+        notes: { order_id: orderId, address: customer.address || "" },
+        theme: { color: "#d8c3a0" },
+        handler: async res => {
+          setCheckoutStatus("Verifying your payment…");
+          try {
+            const vRes = await fetch("/api/verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: res.razorpay_order_id,
+                razorpay_payment_id: res.razorpay_payment_id,
+                razorpay_signature: res.razorpay_signature
+              })
+            });
+            const vData = await vRes.json().catch(() => ({}));
+            if (!vRes.ok || !vData.verified) {
+              throw new Error(vData.error || "We could not verify this payment. If money was deducted, please email " + CONFIG.email + " with your payment ID " + res.razorpay_payment_id + ".");
+            }
+            finish();
+            setCheckoutStatus("");
+            renderOrderBill({ ...customer, refId: res.razorpay_payment_id + " · Order " + res.razorpay_order_id, method: "Razorpay (verified)" });
+          } catch (err) {
+            finish();
+            setCheckoutStatus(err.message || "Payment verification failed. Please email " + CONFIG.email + " before trying again.", true);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            if (!razorpayBusy) return;
+            finish();
+            setCheckoutStatus("Payment window closed before completion. No payment was confirmed — you can try again when ready.", true);
+          }
+        }
+      });
+      rzp.on("payment.failed", resp => {
+        finish();
+        const desc = resp && resp.error && resp.error.description ? resp.error.description : "The payment could not be completed.";
+        setCheckoutStatus("Payment failed: " + desc + " Please try again or pay via UPI.", true);
+      });
+      rzp.open();
+      return;
+    }
+    renderOrderBill({ ...customer, refId: customer.utr, method: "UPI (" + CONFIG.upiId + ")" });
+  });
+  $("#billPrintBtn").addEventListener("click", () => window.print());
+
+  /* ================= STORE POLICIES MODAL ================= */
+  const POLICIES = {
+    privacy: {
+      title: "Privacy Policy",
+      html: `<p>Aayush Shinde Art (Mumbai, India) respects your privacy. When you inquire about or purchase an artwork, we collect only the details needed to fulfill your order and issue your receipt: your name, phone/WhatsApp number, email address, and shipping address.</p>
+        <h3>Payments &amp; Data Security</h3>
+        <p>Payments made via UPI or Razorpay are processed directly through your UPI app or Razorpay's encrypted payment gateway. We do not store card numbers, UPI PINs, or bank credentials on this website.</p>
+        <h3>Contact</h3>
+        <p>For any privacy questions, write to <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.</p>`
+    },
+    terms: {
+      title: "Terms & Conditions",
+      html: `<p>All original paintings and sketches displayed on this website are created by Aayush Shinde (Mumbai, India). Artwork prices are listed in Indian Rupees (INR).</p>
+        <h3>Orders &amp; Authenticity</h3>
+        <p>Each original artwork is one-of-a-kind and is reserved upon payment confirmation. Every original piece ships unframed unless noted otherwise and includes an artist receipt.</p>
+        <h3>Copyright</h3>
+        <p>Purchasing an original artwork transfers ownership of the physical piece; reproduction and commercial copyright remain with the artist.</p>`
+    },
+    refund: {
+      title: "Refund & Cancellation Policy",
+      html: `<h3>Cancellations</h3>
+        <p>Orders for original artworks may be cancelled within <strong>24 hours</strong> of payment, provided the artwork has not yet been dispatched. Email <a href="mailto:${CONFIG.email}">${CONFIG.email}</a> with your Order ID.</p>
+        <h3>Damaged in Transit / Refunds</h3>
+        <p>If an artwork arrives damaged, please share clear photos of the packaging and artwork within <strong>48 hours</strong> of delivery. Approved refunds are processed back to the original payment method within <strong>5–7 business days</strong>.</p>`
+    },
+    shipping: {
+      title: "Shipping & Delivery Policy",
+      html: `<h3>Dispatch &amp; Packaging</h3>
+        <p>Original paintings and sketches are carefully packed in protective flat boards or tubes and dispatched from <strong>Mumbai, India</strong> within <strong>3–5 business days</strong> of payment confirmation.</p>
+        <h3>Delivery Timeline</h3>
+        <p>Domestic deliveries across India typically arrive within <strong>5–10 business days</strong> after dispatch. Tracking details are shared via WhatsApp or email.</p>
+        <h3>Shipping Contact</h3>
+        <p>Questions about shipping? Email <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.</p>`
+    }
+  };
+  const policyModal = $("#policyModal");
+  function openPolicy(key) {
+    const p = POLICIES[key];
+    if (!p) return;
+    $("#policyTitle").textContent = p.title;
+    $("#policyBody").innerHTML = p.html;
+    policyModal.classList.add("active");
+    policyModal.setAttribute("aria-hidden", "false");
+    syncScrollLock();
+  }
+  function closePolicy() {
+    policyModal.classList.remove("active");
+    policyModal.setAttribute("aria-hidden", "true");
+    syncScrollLock();
+  }
+  $$(".footer-policies button").forEach(btn => btn.addEventListener("click", () => openPolicy(btn.dataset.policy)));
+  $("#policyClose").addEventListener("click", closePolicy);
+  $("#policyBackdrop").addEventListener("click", closePolicy);
 
   /* ================= FULL-SCREEN LIGHTBOX ================= */
   const lightbox = $("#lightbox"), lbStage = $("#lbStage"), lbImg = $("#lbImg"), lbZoom = $("#lbZoom");
@@ -1441,7 +2192,7 @@
 
   /* ================= OVERLAY / KEYBOARD HELPERS ================= */
   function syncScrollLock() {
-    const locked = mobileNav.classList.contains("open") || modal.classList.contains("active") || lightbox.classList.contains("active");
+    const locked = mobileNav.classList.contains("open") || modal.classList.contains("active") || lightbox.classList.contains("active") || cartDrawer.classList.contains("active") || checkoutModal.classList.contains("active") || policyModal.classList.contains("active");
     document.body.classList.toggle("scroll-lock", locked);
   }
   function trapFocus(e, root) {
@@ -1452,6 +2203,18 @@
     else if (!e.shiftKey && (document.activeElement === last || !root.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
   }
   document.addEventListener("keydown", e => {
+    if (policyModal.classList.contains("active")) {
+      if (e.key === "Escape") { e.preventDefault(); closePolicy(); }
+      return;
+    }
+    if (checkoutModal.classList.contains("active")) {
+      if (e.key === "Escape") { e.preventDefault(); closeCheckout(); }
+      return;
+    }
+    if (cartDrawer.classList.contains("active")) {
+      if (e.key === "Escape") { e.preventDefault(); setCartOpen(false); }
+      return;
+    }
     if (lightbox.classList.contains("active")) {
       if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
@@ -1500,7 +2263,7 @@
   }
 
   /* ================= INIT ================= */
-  setViewer(0);
+  renderCart();
   renderGallery(false);
   renderShop();
   renderStudio();
