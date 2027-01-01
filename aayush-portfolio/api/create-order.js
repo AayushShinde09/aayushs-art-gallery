@@ -2,7 +2,7 @@
  * Creates a Razorpay order on the server so the Key Secret never reaches the browser.
  * Required environment variables: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
  * Body: { amount: <integer paise, >= 100>, currency?: "INR", receipt?: "<order ref>" }
- * Returns: { order_id, amount, currency, key_id }
+ * Returns: { order_id, amount, currency, key_id, test_mode }
  */
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -61,5 +61,5 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: (data && data.error && data.error.description) || "Could not create the payment order. Please try again." });
   }
 
-  return res.status(200).json({ order_id: data.id, amount: data.amount, currency: data.currency, key_id: keyId });
+  return res.status(200).json({ order_id: data.id, amount: data.amount, currency: data.currency, key_id: keyId, test_mode: /^rzp_test_/.test(keyId) });
 };

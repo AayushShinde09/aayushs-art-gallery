@@ -1121,7 +1121,7 @@
           </div>
         </div>
         <div class="upi-box" id="upiBox" hidden>
-          <div class="upi-qr-wrap"><img id="upiQrImg" src="upi-qr.png?v=3" width="480" height="480" alt="UPI QR code for Aayush Shinde — scan to pay paytm.s58uc48@pty" decoding="async"></div>
+          <div class="upi-qr-wrap"><img id="upiQrImg" src="upi-qr.png?v=4" width="480" height="480" alt="Paytm QR code for Aayush Shinde - scan to pay paytm.s58uc48@pty" decoding="async"></div>
           <div class="upi-details">
             <h3>Pay <span id="upiAmountText">₹0</span> via UPI</h3>
             <p>Scan this QR code with any UPI app, or on this phone tap <strong>Open in UPI app</strong> to pay <span id="upiAmountInline">₹0</span> with the amount filled in. You can also copy the UPI ID and enter the amount manually.</p>
@@ -1212,7 +1212,8 @@
     instagramHandle: "@aa9ushh",
     instagramUrl: "https://www.instagram.com/aa9ushh/",
     upiId: "paytm.s58uc48@pty",
-    upiName: "Aayush Shinde",
+    /* Matches the verified Paytm merchant QR exactly (pa=paytm.s58uc48@pty, pn=Paytm). */
+    upiName: "Paytm",
     /* Razorpay keys are NOT stored in this file. The Key ID and Key Secret live only in
        server environment variables (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) and are used by
        /api/create-order and /api/verify-payment. The Key ID is handed to the browser by the
@@ -2006,6 +2007,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.order_id || !data.key_id) throw new Error(data.error || "Could not start the payment. Please try again.");
+        if (data.test_mode) throw new Error("Razorpay is still in test mode and cannot accept real payments yet. Please pay via UPI instead — Razorpay will work here as soon as live payments are enabled.");
         order = data;
       } catch (err) {
         razorpayBusy = false;
