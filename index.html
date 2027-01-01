@@ -333,7 +333,7 @@
   .shop-sold-note { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 1rem; color: #8f8779; }
   .shop-more-wrap { display: flex; justify-content: center; margin-top: 44px; }
 
-  /* ---------- Cart Drawer & UPI Checkout ---------- */
+  /* ---------- Cart Drawer & Checkout ---------- */
   .drawer { position: fixed; inset: 0; z-index: 550; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility .28s; }
   .drawer.active { opacity: 1; visibility: visible; pointer-events: auto; }
   .drawer-backdrop { position: absolute; inset: 0; background: rgba(10,9,8,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -374,16 +374,6 @@
   .checkout-items { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--line-dark); border-radius: 8px; margin-bottom: 22px; }
   .checkout-item-line { display: flex; justify-content: space-between; gap: 12px; font-size: .84rem; }
   .checkout-item-line.total { border-top: 1px solid var(--line-dark); padding-top: 10px; margin-top: 4px; font-weight: 500; color: var(--gold); font-size: 1rem; }
-  .upi-box { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.28); border-radius: 10px; margin-bottom: 22px; }
-  .upi-qr-wrap { background: #fff; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-  .upi-qr-wrap img { width: 180px; height: 180px; display: block; }
-  .upi-details h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; }
-  .upi-details p { font-size: .8rem; line-height: 1.6; color: #b9b0a1; margin-bottom: 12px; }
-  .upi-id-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark); font-size: .78rem; color: var(--cream); margin-bottom: 14px; }
-  .upi-id-pill button { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-  .upi-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .upi-open-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 10px 18px; border-radius: 999px; background: var(--cream); border: 1px solid var(--cream); color: var(--ink); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
-  .upi-open-btn:hover { background: #fff; transform: translateY(-1px); }
   .bill-box { background: #fbf8f2; color: #1f1c18; border-radius: 10px; padding: 26px 24px; margin-bottom: 18px; }
   .bill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(30,28,25,.14); padding-bottom: 14px; margin-bottom: 16px; }
   .bill-head h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 600; }
@@ -396,9 +386,6 @@
   .bill-delivery-line { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(30,28,25,.18); font-size: .78rem; line-height: 1.6; color: #3a352d; }
   .bill-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 640px) {
-    .upi-box { grid-template-columns: 1fr; text-align: center; }
-    .upi-qr-wrap { margin: 0 auto; }
-    .upi-actions { justify-content: center; }
     .checkout-panel { padding: 24px 18px; }
     .header-actions .header-cta { display: none; }
     .cart-btn { padding: 8px 12px; font-size: .6rem; }
@@ -519,21 +506,11 @@
   .policy-body h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--cream); margin-top: 6px; }
   .policy-body a { color: var(--gold); }
   .rzp-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; background: rgba(216,195,160,0.07); border: 1px solid rgba(216,195,160,0.34); border-radius: 10px; margin-bottom: 18px; }
-  .rzp-box[hidden] { display: none; }
+  .rzp-box-info { flex: 1 1 240px; }
   .rzp-box-info h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin-bottom: 3px; }
   .rzp-box-info p { font-size: .76rem; color: #b9b0a1; margin: 0; }
-  .pay-choice-title { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-light); margin-bottom: 12px; }
-  .pay-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
-  .pay-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.3); border-radius: 10px; color: var(--cream); cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
-  .pay-choice-btn:hover { background: rgba(216,195,160,0.12); border-color: var(--gold); transform: translateY(-2px); }
-  .pay-choice-logo { display: inline-flex; align-items: center; justify-content: center; width: 152px; max-width: 100%; height: 46px; padding: 8px 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
-  .pay-choice-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-  .pay-choice-text { display: flex; flex-direction: column; gap: 6px; }
-  .pay-choice-btn strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--gold); }
-  .pay-choice-desc { font-size: .76rem; line-height: 1.45; color: #b9b0a1; }
-  .pay-back-btn { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 0 0 14px; display: inline-flex; align-items: center; gap: 6px; }
-  .pay-back-btn:hover { color: #fff; }
-  @media (max-width: 640px) { .pay-choice-grid { grid-template-columns: 1fr; } }
+  .rzp-logo { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 152px; max-width: 100%; height: 46px; padding: 8px 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .rzp-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 
   /* ---------- Detail Modal ---------- */
   .modal { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 30px 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility .28s; }
@@ -1081,7 +1058,7 @@
   </div>
 </div>
 
-<!-- ===== UPI Checkout & Bill Modal ===== -->
+<!-- ===== Checkout & Bill Modal ===== -->
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
   <div class="modal-backdrop" id="checkoutBackdrop"></div>
   <div class="checkout-panel" role="document">
@@ -1094,75 +1071,37 @@
         </div>
       </div>
       <div class="checkout-items" id="checkoutItems"></div>
-      <div id="checkoutChoice">
-        <p class="pay-choice-title">Choose a payment method</p>
-        <div class="pay-choice-grid">
-          <button type="button" class="pay-choice-btn" id="chooseUpiBtn">
-            <span class="pay-choice-logo"><img src="upi-logo.svg" alt="UPI logo" width="86" height="30"></span>
-            <span class="pay-choice-text">
-              <strong>Pay via UPI</strong>
-              <span class="pay-choice-desc">0% fee · Scan the QR or copy the UPI ID and enter the exact amount</span>
-            </span>
-          </button>
-          <button type="button" class="pay-choice-btn" id="chooseRzpBtn">
-            <span class="pay-choice-logo"><img src="razorpay-logo.svg" alt="Razorpay logo" width="142" height="30"></span>
-            <span class="pay-choice-text">
-              <strong>Pay via Razorpay</strong>
-              <span class="pay-choice-desc">Cards, UPI, Netbanking &amp; Wallets — automatic payment confirmation</span>
-            </span>
-          </button>
+      <div class="rzp-box" id="rzpBox">
+        <div class="rzp-box-info">
+          <h3>Pay <span id="rzpAmountText">₹0</span> via Razorpay</h3>
+          <p>Enter your details below, then tap Pay via Razorpay to complete payment.</p>
         </div>
+        <span class="rzp-logo"><img src="razorpay-logo.svg" alt="Razorpay logo" width="142" height="30"></span>
       </div>
-      <div id="checkoutMethodWrap" hidden>
-        <button type="button" class="pay-back-btn" id="payBackBtn">← Change Payment Method</button>
-        <div class="rzp-box" id="rzpBox" hidden>
-          <div class="rzp-box-info">
-            <h3>Pay <span id="rzpAmountText">₹0</span> via Razorpay</h3>
-            <p>Enter your details below, then tap Pay via Razorpay to complete payment.</p>
+      <form id="checkoutForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="chkName">Full Name</label>
+            <input id="chkName" type="text" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="chkPhone">WhatsApp / Phone <span>(or Email below)</span></label>
+            <input id="chkPhone" type="tel" placeholder="+91 98XXXXXXXX">
           </div>
         </div>
-        <div class="upi-box" id="upiBox" hidden>
-          <div class="upi-qr-wrap"><img id="upiQrImg" src="upi-qr.png?v=4" width="480" height="480" alt="Paytm QR code for Aayush Shinde - scan to pay paytm.s58uc48@pty" decoding="async"></div>
-          <div class="upi-details">
-            <h3>Pay <span id="upiAmountText">₹0</span> via UPI</h3>
-            <p>Scan this QR code with any UPI app, or on this phone tap <strong>Open in UPI app</strong> to pay <span id="upiAmountInline">₹0</span> with the amount filled in. You can also copy the UPI ID and enter the amount manually.</p>
-            <div class="upi-id-pill"><span id="upiIdDisplay"></span> <button type="button" id="copyUpiBtn" class="copy-upi-btn">Copy UPI ID</button></div>
-            <div class="upi-actions">
-              <a class="upi-open-btn" id="upiPayLink" href="upi://pay?pa=paytm.s58uc48%40pty&amp;pn=Aayush%20Shinde">Open in UPI app ↗</a>
-            </div>
-          </div>
+        <div class="field">
+          <label for="chkEmail">Email <span>(optional if phone is given)</span></label>
+          <input id="chkEmail" type="email" placeholder="you@example.com">
         </div>
-        <form id="checkoutForm" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="chkName">Full Name</label>
-              <input id="chkName" type="text" placeholder="Your name" required>
-            </div>
-            <div class="field">
-              <label for="chkPhone">WhatsApp / Phone <span>(or Email below)</span></label>
-              <input id="chkPhone" type="tel" placeholder="+91 98XXXXXXXX">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="chkEmail">Email <span>(for bill, if no phone)</span></label>
-              <input id="chkEmail" type="email" placeholder="you@example.com">
-            </div>
-            <div class="field" id="chkUtrWrap">
-              <label for="chkUtr">UPI Reference / UTR <span>(optional)</span></label>
-              <input id="chkUtr" type="text" placeholder="12-digit transaction ID">
-            </div>
-          </div>
-          <div class="field" id="chkAddressWrap">
-            <label for="chkAddress">Shipping Address</label>
-            <textarea id="chkAddress" rows="2" placeholder="House / Street, City, State, PIN Code" required></textarea>
-          </div>
-          <div class="form-foot">
-            <button type="submit" class="btn btn-light btn-lg" id="checkoutSubmitBtn">I've Paid — Generate Bill</button>
-          </div>
-          <p class="form-status" id="chkStatus" aria-live="polite"></p>
-        </form>
-      </div>
+        <div class="field" id="chkAddressWrap">
+          <label for="chkAddress">Shipping Address</label>
+          <textarea id="chkAddress" rows="2" placeholder="House / Street, City, State, PIN Code" required></textarea>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-light btn-lg" id="checkoutSubmitBtn">Pay via Razorpay ↗</button>
+        </div>
+        <p class="form-status" id="chkStatus" aria-live="polite"></p>
+      </form>
     </div>
     <div id="checkoutStepBill" hidden>
       <div class="bill-box" id="billPrintArea"></div>
@@ -1213,9 +1152,6 @@
     whatsappDisplay: "+91 79774 26058",
     instagramHandle: "@aa9ushh",
     instagramUrl: "https://www.instagram.com/aa9ushh/",
-    upiId: "paytm.s58uc48@pty",
-    /* Matches the verified Paytm merchant QR exactly (pa=paytm.s58uc48@pty, pn=Paytm). */
-    upiName: "Paytm",
     /* Razorpay keys are NOT stored in this file. The Key ID and Key Secret live only in
        server environment variables (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) and are used by
        /api/create-order and /api/verify-payment. The Key ID is handed to the browser by the
@@ -1761,7 +1697,7 @@
   $("#modalAddCart").addEventListener("click", () => { const a = modalList[modalIndex]; if (a) { toggleCartItem(a.id); $("#modalAddCart").textContent = cart.includes(a.id) ? "In Cart ✓" : "Add to Cart"; } });
   $("#modalInquire").addEventListener("click", () => { const a = modalList[modalIndex]; if (a) inquireArtwork(a.id); });
 
-  /* ================= CART & UPI CHECKOUT ================= */
+  /* ================= CART & CHECKOUT ================= */
   const CART_KEY = "aayush_art_cart";
   let cart = [];
   try {
@@ -1834,7 +1770,7 @@
     currentOrder = { orderId, items, total, isPatron: false };
     $("#checkoutTitle").textContent = "Complete Your Order";
     $("#chkAddressWrap").hidden = false;
-    renderCheckoutModal(orderId, items, total, "Order " + orderId);
+    renderCheckoutModal(orderId, items, total);
   }
   function openPatronCheckout(amount) {
     checkoutIds = [];
@@ -1843,46 +1779,23 @@
     currentOrder = { orderId, items, total: amount, isPatron: true };
     $("#checkoutTitle").textContent = "Support the Art";
     $("#chkAddressWrap").hidden = true;
-    renderCheckoutModal(orderId, items, amount, "Patron " + orderId);
+    renderCheckoutModal(orderId, items, amount);
   }
-  let selectedPayMethod = null, razorpayBusy = false;
+  let razorpayBusy = false;
   function setCheckoutStatus(msg, isError) {
     const el = $("#chkStatus");
     el.className = "form-status" + (msg && isError ? " is-error" : "");
     el.textContent = msg || "";
   }
-  function selectPayMethod(method) {
-    selectedPayMethod = method;
-    const hasMethod = method === "upi" || method === "razorpay";
-    $("#checkoutChoice").hidden = hasMethod;
-    $("#checkoutMethodWrap").hidden = !hasMethod;
-    $("#upiBox").hidden = method !== "upi";
-    $("#rzpBox").hidden = method !== "razorpay";
-    $("#chkUtrWrap").hidden = method !== "upi";
-    $("#checkoutSubmitBtn").textContent = method === "razorpay"
-      ? "Pay " + formatINR(currentOrder ? currentOrder.total : 0) + " via Razorpay ↗"
-      : "I've Paid — Generate Bill";
-    $("#chkStatus").textContent = "";
-  }
-  $("#chooseUpiBtn").addEventListener("click", () => selectPayMethod("upi"));
-  $("#chooseRzpBtn").addEventListener("click", () => selectPayMethod("razorpay"));
-  $("#payBackBtn").addEventListener("click", () => selectPayMethod(null));
 
-  function renderCheckoutModal(orderId, items, total, note) {
+  function renderCheckoutModal(orderId, items, total) {
     $("#checkoutItems").innerHTML = items.map(a =>
       `<div class="checkout-item-line"><span>${esc(a.title)} (${esc(a.medium)})</span><span>${esc(a.price)}</span></div>`
     ).join("") + `<div class="checkout-item-line total"><span>Total Payable</span><span>${formatINR(total)}</span></div>`;
 
-    const amtFormatted = formatINR(total);
-    $("#upiAmountText").textContent = amtFormatted;
-    $("#upiAmountInline").textContent = amtFormatted;
-    $("#upiIdDisplay").textContent = CONFIG.upiId;
-    $("#upiPayLink").href = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) +
-      "&pn=" + encodeURIComponent(CONFIG.upiName) +
-      "&am=" + Number(total).toFixed(2) + "&cu=INR" +
-      "&tn=" + encodeURIComponent(note || ("Order " + orderId));
-    $("#rzpAmountText").textContent = amtFormatted;
-    selectPayMethod(null);
+    $("#rzpAmountText").textContent = formatINR(total);
+    $("#checkoutSubmitBtn").textContent = "Pay " + formatINR(total) + " via Razorpay ↗";
+    setCheckoutStatus("");
 
     checkoutStepPay.hidden = false;
     checkoutStepBill.hidden = true;
@@ -1897,34 +1810,10 @@
   }
   $("#checkoutClose").addEventListener("click", closeCheckout);
   $("#checkoutBackdrop").addEventListener("click", closeCheckout);
-  function flashCopied(btn) {
-    const label = btn.dataset.label || btn.textContent;
-    btn.dataset.label = label;
-    btn.textContent = "Copied!";
-    clearTimeout(btn._copyTimer);
-    btn._copyTimer = setTimeout(() => { btn.textContent = label; }, 1800);
-  }
-  function copyUpiText(text, btn) {
-    const fallback = () => {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        const ok = document.execCommand("copy");
-        ta.remove();
-        flashCopied(btn);
-        return ok;
-      } catch { return false; }
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => flashCopied(btn), fallback);
-    } else fallback();
-  }
-  $$(".copy-upi-btn").forEach(btn => btn.addEventListener("click", () => copyUpiText(CONFIG.upiId, btn)));
 
   function readCheckoutCustomer() {
     const name = $("#chkName").value.trim(), phone = $("#chkPhone").value.trim(),
-          email = $("#chkEmail").value.trim(), utr = $("#chkUtr").value.trim(),
+          email = $("#chkEmail").value.trim(),
           address = $("#chkAddress").value.trim();
     const { isPatron } = currentOrder;
     const status = $("#chkStatus");
@@ -1936,7 +1825,7 @@
       return null;
     }
     status.textContent = "";
-    return { name, phone, email, utr, address };
+    return { name, phone, email, address };
   }
 
   function renderOrderBill({ name, phone, email, address, refId, method }) {
@@ -1988,86 +1877,82 @@
     e.preventDefault();
     const customer = readCheckoutCustomer();
     if (!customer) return;
-    if (selectedPayMethod === "razorpay") {
-      if (razorpayBusy) return;
-      const submitBtn = $("#checkoutSubmitBtn");
-      if (typeof window.Razorpay !== "function") {
-        setCheckoutStatus("Razorpay checkout is still loading — please check your connection and try again in a moment.", true);
-        return;
-      }
-      const { orderId, total, isPatron } = currentOrder;
-      razorpayBusy = true;
-      submitBtn.disabled = true;
-      setCheckoutStatus("Creating a secure payment order…");
-      let order;
-      try {
-        const res = await fetch("/api/create-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: Math.round(total * 100), currency: "INR", receipt: orderId })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.order_id || !data.key_id) throw new Error(data.error || "Could not start the payment. Please try again.");
-        if (data.test_mode) throw new Error("Razorpay is still in test mode and cannot accept real payments yet. Please pay via UPI instead — Razorpay will work here as soon as live payments are enabled.");
-        order = data;
-      } catch (err) {
-        razorpayBusy = false;
-        submitBtn.disabled = false;
-        setCheckoutStatus(err.message || "Could not start the payment. Please try again.", true);
-        return;
-      }
-      const finish = () => { razorpayBusy = false; submitBtn.disabled = false; };
-      const rzp = new window.Razorpay({
-        key: order.key_id,
-        order_id: order.order_id,
-        amount: order.amount,
-        currency: order.currency || "INR",
-        name: "Aayush Shinde Art",
-        description: isPatron ? "Patron Support (" + orderId + ")" : "Artwork Order " + orderId,
-        prefill: { name: customer.name, email: customer.email, contact: customer.phone },
-        notes: { order_id: orderId, address: customer.address || "" },
-        theme: { color: "#d8c3a0" },
-        handler: async res => {
-          setCheckoutStatus("Verifying your payment…");
-          try {
-            const vRes = await fetch("/api/verify-payment", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                razorpay_order_id: res.razorpay_order_id,
-                razorpay_payment_id: res.razorpay_payment_id,
-                razorpay_signature: res.razorpay_signature
-              })
-            });
-            const vData = await vRes.json().catch(() => ({}));
-            if (!vRes.ok || !vData.verified) {
-              throw new Error(vData.error || "We could not verify this payment. If money was deducted, please email " + CONFIG.email + " with your payment ID " + res.razorpay_payment_id + ".");
-            }
-            finish();
-            setCheckoutStatus("");
-            renderOrderBill({ ...customer, refId: res.razorpay_payment_id + " · Order " + res.razorpay_order_id, method: "Razorpay (verified)" });
-          } catch (err) {
-            finish();
-            setCheckoutStatus(err.message || "Payment verification failed. Please email " + CONFIG.email + " before trying again.", true);
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            if (!razorpayBusy) return;
-            finish();
-            setCheckoutStatus("Payment window closed before completion. No payment was confirmed — you can try again when ready.", true);
-          }
-        }
-      });
-      rzp.on("payment.failed", resp => {
-        finish();
-        const desc = resp && resp.error && resp.error.description ? resp.error.description : "The payment could not be completed.";
-        setCheckoutStatus("Payment failed: " + desc + " Please try again or pay via UPI.", true);
-      });
-      rzp.open();
+    if (razorpayBusy) return;
+    const submitBtn = $("#checkoutSubmitBtn");
+    if (typeof window.Razorpay !== "function") {
+      setCheckoutStatus("Razorpay checkout is still loading — please check your connection and try again in a moment.", true);
       return;
     }
-    renderOrderBill({ ...customer, refId: customer.utr, method: "UPI (" + CONFIG.upiId + ")" });
+    const { orderId, total, isPatron } = currentOrder;
+    razorpayBusy = true;
+    submitBtn.disabled = true;
+    setCheckoutStatus("Creating a secure payment order…");
+    let order;
+    try {
+      const res = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: Math.round(total * 100), currency: "INR", receipt: orderId })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.order_id || !data.key_id) throw new Error(data.error || "Could not start the payment. Please try again.");
+      if (data.test_mode) throw new Error("Razorpay is still in test mode and cannot accept real payments yet. Please try again once live payments are enabled, or message Aayush on WhatsApp at " + CONFIG.whatsappDisplay + ".");
+      order = data;
+    } catch (err) {
+      razorpayBusy = false;
+      submitBtn.disabled = false;
+      setCheckoutStatus(err.message || "Could not start the payment. Please try again.", true);
+      return;
+    }
+    const finish = () => { razorpayBusy = false; submitBtn.disabled = false; };
+    const rzp = new window.Razorpay({
+      key: order.key_id,
+      order_id: order.order_id,
+      amount: order.amount,
+      currency: order.currency || "INR",
+      name: "Aayush Shinde Art",
+      description: isPatron ? "Patron Support (" + orderId + ")" : "Artwork Order " + orderId,
+      prefill: { name: customer.name, email: customer.email, contact: customer.phone },
+      notes: { order_id: orderId, address: customer.address || "" },
+      theme: { color: "#d8c3a0" },
+      handler: async res => {
+        setCheckoutStatus("Verifying your payment…");
+        try {
+          const vRes = await fetch("/api/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              razorpay_order_id: res.razorpay_order_id,
+              razorpay_payment_id: res.razorpay_payment_id,
+              razorpay_signature: res.razorpay_signature
+            })
+          });
+          const vData = await vRes.json().catch(() => ({}));
+          if (!vRes.ok || !vData.verified) {
+            throw new Error(vData.error || "We could not verify this payment. If money was deducted, please email " + CONFIG.email + " with your payment ID " + res.razorpay_payment_id + ".");
+          }
+          finish();
+          setCheckoutStatus("");
+          renderOrderBill({ ...customer, refId: res.razorpay_payment_id + " · Order " + res.razorpay_order_id, method: "Razorpay (verified)" });
+        } catch (err) {
+          finish();
+          setCheckoutStatus(err.message || "Payment verification failed. Please email " + CONFIG.email + " before trying again.", true);
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          if (!razorpayBusy) return;
+          finish();
+          setCheckoutStatus("Payment window closed before completion. No payment was confirmed — you can try again when ready.", true);
+        }
+      }
+    });
+    rzp.on("payment.failed", resp => {
+      finish();
+      const desc = resp && resp.error && resp.error.description ? resp.error.description : "The payment could not be completed.";
+      setCheckoutStatus("Payment failed: " + desc + " Please try again, or message Aayush on WhatsApp at " + CONFIG.whatsappDisplay + ".", true);
+    });
+    rzp.open();
   });
   $("#billPrintBtn").addEventListener("click", () => window.print());
 
@@ -2077,7 +1962,7 @@
       title: "Privacy Policy",
       html: `<p>Aayush Shinde Art (Mumbai, India) respects your privacy. When you inquire about or purchase an artwork, we collect only the details needed to fulfill your order and issue your receipt: your name, phone/WhatsApp number, email address, and shipping address.</p>
         <h3>Payments &amp; Data Security</h3>
-        <p>Payments made via UPI or Razorpay are processed directly through your UPI app or Razorpay's encrypted payment gateway. We do not store card numbers, UPI PINs, or bank credentials on this website.</p>
+        <p>Payments are processed securely through Razorpay's encrypted payment gateway. We do not store card numbers, PINs, or bank credentials on this website.</p>
         <h3>Contact</h3>
         <p>For any privacy questions, write to <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.</p>`
     },

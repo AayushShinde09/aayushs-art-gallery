@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) {
     console.error("Razorpay is not configured: missing RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET.");
-    return res.status(500).json({ error: "Online card/UPI payment is not configured on the server yet. Please pay via UPI instead." });
+    return res.status(500).json({ error: "Online payment is not configured on the server yet. Please try again later or contact Aayush on WhatsApp." });
   }
 
   let body = req.body;
@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
     const errCode = data && data.error && data.error.code;
     console.error("Razorpay order error:", rzpRes.status, errCode || "");
     if (rzpRes.status === 401 || rzpRes.status === 403) {
-      return res.status(401).json({ error: "Payment gateway authentication failed. Please pay via UPI instead." });
+      return res.status(401).json({ error: "Payment gateway authentication failed. Please try again later or contact Aayush on WhatsApp." });
     }
     return res.status(500).json({ error: (data && data.error && data.error.description) || "Could not create the payment order. Please try again." });
   }

@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:file((?!upi-qr\\.(?:png|jpe?g|webp)$).*\\.(?:jpg|jpeg|png|webp))",
+      "source": "/:file(.*\\.(?:jpg|jpeg|png|webp))",
       "destination": "https://raw.githubusercontent.com/AayushShinde09/aayushs-art-gallery/main/:file"
     }
   ]
