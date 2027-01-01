@@ -382,6 +382,8 @@
   .upi-id-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark); font-size: .78rem; color: var(--cream); margin-bottom: 14px; }
   .upi-id-pill button { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
   .upi-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .upi-open-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 10px 18px; border-radius: 999px; background: var(--cream); border: 1px solid var(--cream); color: var(--ink); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
+  .upi-open-btn:hover { background: #fff; transform: translateY(-1px); }
   .bill-box { background: #fbf8f2; color: #1f1c18; border-radius: 10px; padding: 26px 24px; margin-bottom: 18px; }
   .bill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(30,28,25,.14); padding-bottom: 14px; margin-bottom: 16px; }
   .bill-head h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 600; }
@@ -447,16 +449,6 @@
   .patron-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .2s; }
   .patron-note a:hover { color: #fff; }
   .patron-thanks { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-family: var(--font-display); font-style: italic; font-size: 1.08rem; line-height: 1.5; color: #b9b0a1; }
-  .patron-upi { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line-dark); display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .patron-upi-title { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 500; line-height: 1.15; color: var(--cream); }
-  .patron-upi-title em { font-style: italic; color: var(--gold); }
-  .patron-qr-card { display: inline-flex; padding: 10px; background: #fff; border-radius: 12px; line-height: 0; box-shadow: 0 18px 44px rgba(0,0,0,.38); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-  .patron-qr-card:hover { transform: translateY(-2px); box-shadow: 0 24px 54px rgba(0,0,0,.46); }
-  .patron-qr-card img { display: block; width: 232px; height: 232px; }
-  .patron-upi-sub { color: #c4bcaf; max-width: 48ch; margin: 0 auto; line-height: 1.75; font-size: .84rem; text-wrap: pretty; }
-  .patron-upi-sub strong { color: var(--cream); font-weight: 500; }
-  .patron-upi .upi-id-pill { margin-bottom: 0; }
-  .patron-upi-hint { color: #9d9588; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
 
   /* ---------- About (cream) ---------- */
   .about { background: var(--cream-2); color: var(--text-dark); padding: 112px 0; }
@@ -531,10 +523,13 @@
   .rzp-box-info p { font-size: .76rem; color: #b9b0a1; margin: 0; }
   .pay-choice-title { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-light); margin-bottom: 12px; }
   .pay-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
-  .pay-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.3); border-radius: 10px; color: var(--cream); cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
+  .pay-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(216,195,160,0.3); border-radius: 10px; color: var(--cream); cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
   .pay-choice-btn:hover { background: rgba(216,195,160,0.12); border-color: var(--gold); transform: translateY(-2px); }
+  .pay-choice-logo { display: inline-flex; align-items: center; justify-content: center; width: 152px; max-width: 100%; height: 46px; padding: 8px 12px; background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .pay-choice-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .pay-choice-text { display: flex; flex-direction: column; gap: 6px; }
   .pay-choice-btn strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--gold); }
-  .pay-choice-btn span { font-size: .76rem; line-height: 1.45; color: #b9b0a1; }
+  .pay-choice-desc { font-size: .76rem; line-height: 1.45; color: #b9b0a1; }
   .pay-back-btn { background: none; border: 0; color: var(--gold); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 0 0 14px; display: inline-flex; align-items: center; gap: 6px; }
   .pay-back-btn:hover { color: #fff; }
   @media (max-width: 640px) { .pay-choice-grid { grid-template-columns: 1fr; } }
@@ -695,8 +690,6 @@
     .patron-amounts { gap: 8px; margin-top: 26px; }
     .amount-chip { min-width: 72px; padding: 11px 16px; font-size: .68rem; }
     .patron-thanks { font-size: 1rem; margin-top: 24px; padding-top: 18px; }
-    .patron-upi { margin-top: 24px; padding-top: 22px; gap: 12px; }
-    .patron-qr-card img { width: 216px; height: 216px; }
     .about { padding: 74px 0; }
     .about-photo { max-width: 320px; }
     .about-body p { font-size: .94rem; }
@@ -915,10 +908,10 @@
 <section class="patron" id="support">
   <div class="container">
     <div class="patron-panel reveal">
-      <span class="section-tag">05 — Support the Journey</span>
-      <h2>Support the Art.<br><em>Be Part of the Journey.</em></h2>
-      <p class="patron-lead">Art is an ongoing process of exploration, experimentation and discovery. If something I’ve created resonates with you, you can support my journey and help me continue making, learning and exploring new ideas. Every contribution, regardless of its size, is genuinely appreciated.</p>
-      <p class="patron-why">Contributions go towards colours, paper, canvas and the time and space to keep experimenting. Supporting is completely voluntary.</p>
+      <span class="section-tag">05 — Patronage</span>
+      <h2>Patronage<br><em>Support the Work.</em></h2>
+      <p class="patron-lead">If a piece resonates with you, you can support the practice with a contribution of your choosing. Patronage helps cover colours, paper, canvas and studio time for the next body of work.</p>
+      <p class="patron-why">It is entirely voluntary — collecting a piece or simply following the journey is support enough. Every contribution is appreciated.</p>
       <div class="patron-amounts" id="patronAmounts" role="group" aria-label="Choose a contribution amount">
         <button type="button" class="amount-chip" data-amount="100" aria-pressed="false">₹100</button>
         <button type="button" class="amount-chip active" data-amount="250" aria-pressed="true">₹250</button>
@@ -933,15 +926,6 @@
       </div>
       <p class="patron-note" id="patronNote" role="status" aria-live="polite"></p>
       <p class="patron-thanks">With gratitude — thank you for being part of this journey.</p>
-      <div class="patron-upi" id="upiScan">
-        <h3 class="patron-upi-title">Or pay directly — <em>scan &amp; support</em></h3>
-        <a class="patron-qr-card" id="patronQrLink" href="upi://pay?pa=paytm.s58uc48@pty&amp;pn=Aayush%20Shinde" aria-label="Open a UPI app to pay Aayush Shinde — paytm.s58uc48@pty">
-          <img id="patronQrImg" src="upi-qr.png?v=3" width="480" height="480" alt="UPI QR code for Aayush Shinde — scan with any UPI app to pay paytm.s58uc48@pty">
-        </a>
-        <p class="patron-upi-sub">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM) to pay <strong>Aayush Shinde</strong> directly. Enter any amount you would like to contribute.</p>
-        <div class="upi-id-pill"><span id="patronUpiId">paytm.s58uc48@pty</span> <button type="button" class="copy-upi-btn" aria-label="Copy UPI ID paytm.s58uc48@pty">Copy UPI ID</button></div>
-        <p class="patron-upi-hint">No fees · Goes straight to the artist</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1113,12 +1097,18 @@
         <p class="pay-choice-title">Choose a payment method</p>
         <div class="pay-choice-grid">
           <button type="button" class="pay-choice-btn" id="chooseUpiBtn">
-            <strong>Pay via UPI</strong>
-            <span>0% fee · Scan Aayush’s QR or copy UPI ID &amp; enter the exact amount</span>
+            <span class="pay-choice-logo"><img src="upi-logo.svg" alt="UPI logo" width="86" height="30"></span>
+            <span class="pay-choice-text">
+              <strong>Pay via UPI</strong>
+              <span class="pay-choice-desc">0% fee · Scan the QR or copy the UPI ID and enter the exact amount</span>
+            </span>
           </button>
           <button type="button" class="pay-choice-btn" id="chooseRzpBtn">
-            <strong>Pay via Razorpay</strong>
-            <span>Cards, UPI, Netbanking &amp; Wallets — automatic payment confirmation</span>
+            <span class="pay-choice-logo"><img src="razorpay-logo.svg" alt="Razorpay logo" width="142" height="30"></span>
+            <span class="pay-choice-text">
+              <strong>Pay via Razorpay</strong>
+              <span class="pay-choice-desc">Cards, UPI, Netbanking &amp; Wallets — automatic payment confirmation</span>
+            </span>
           </button>
         </div>
       </div>
@@ -1134,8 +1124,11 @@
           <div class="upi-qr-wrap"><img id="upiQrImg" src="upi-qr.png?v=3" width="480" height="480" alt="UPI QR code for Aayush Shinde — scan to pay paytm.s58uc48@pty" decoding="async"></div>
           <div class="upi-details">
             <h3>Pay <span id="upiAmountText">₹0</span> via UPI</h3>
-            <p>Scan this QR code or copy the UPI ID below, then <strong>enter <span id="upiAmountInline">₹0</span> manually</strong> in your UPI app.</p>
+            <p>Scan this QR code with any UPI app, or on this phone tap <strong>Open in UPI app</strong> to pay <span id="upiAmountInline">₹0</span> with the amount filled in. You can also copy the UPI ID and enter the amount manually.</p>
             <div class="upi-id-pill"><span id="upiIdDisplay"></span> <button type="button" id="copyUpiBtn" class="copy-upi-btn">Copy UPI ID</button></div>
+            <div class="upi-actions">
+              <a class="upi-open-btn" id="upiPayLink" href="upi://pay?pa=paytm.s58uc48%40pty&amp;pn=Aayush%20Shinde">Open in UPI app ↗</a>
+            </div>
           </div>
         </div>
         <form id="checkoutForm" novalidate>
@@ -1781,7 +1774,7 @@
   function renderCart() {
     saveCart();
     if (!cart.length) {
-      cartBody.innerHTML = `<p class="cart-empty">Your cart is empty. Add any original artwork from the Shop or Gallery to pay together via UPI.</p>`;
+      cartBody.innerHTML = `<p class="cart-empty">Your cart is empty. Add any original artwork from the Shop or Gallery to check out together.</p>`;
       cartFoot.hidden = true;
       return;
     }
@@ -1881,8 +1874,12 @@
     $("#upiAmountText").textContent = amtFormatted;
     $("#upiAmountInline").textContent = amtFormatted;
     $("#upiIdDisplay").textContent = CONFIG.upiId;
+    $("#upiPayLink").href = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) +
+      "&pn=" + encodeURIComponent(CONFIG.upiName) +
+      "&am=" + Number(total).toFixed(2) + "&cu=INR" +
+      "&tn=" + encodeURIComponent(note || ("Order " + orderId));
     $("#rzpAmountText").textContent = amtFormatted;
-    selectPayMethod("razorpay");
+    selectPayMethod(null);
 
     checkoutStepPay.hidden = false;
     checkoutStepBill.hidden = true;
@@ -1921,9 +1918,6 @@
     } else fallback();
   }
   $$(".copy-upi-btn").forEach(btn => btn.addEventListener("click", () => copyUpiText(CONFIG.upiId, btn)));
-  const patronUpiIdEl = $("#patronUpiId"), patronQrLinkEl = $("#patronQrLink");
-  if (patronUpiIdEl) patronUpiIdEl.textContent = CONFIG.upiId;
-  if (patronQrLinkEl) patronQrLinkEl.href = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) + "&pn=" + encodeURIComponent(CONFIG.upiName);
 
   function readCheckoutCustomer() {
     const name = $("#chkName").value.trim(), phone = $("#chkPhone").value.trim(),
@@ -2191,9 +2185,51 @@
   $("#lbClose").addEventListener("click", () => closeLightbox());
 
   /* ================= OVERLAY / KEYBOARD HELPERS ================= */
+  /* Make the mobile browser back button close open overlays instead of leaving the page. */
+  let overlayHistoryPushed = false, overlayIgnorePop = 0;
+  function anyOverlayOpen() {
+    return mobileNav.classList.contains("open") || checkoutModal.classList.contains("active") || modal.classList.contains("active") || lightbox.classList.contains("active") || cartDrawer.classList.contains("active") || policyModal.classList.contains("active");
+  }
+  function syncOverlayHistory() {
+    const open = anyOverlayOpen();
+    if (open && !overlayHistoryPushed) {
+      try {
+        const base = history.state && typeof history.state === "object" ? history.state : {};
+        history.pushState({ ...base, __overlay: true }, "", location.href);
+        overlayHistoryPushed = true;
+      } catch {}
+    } else if (!open && overlayHistoryPushed) {
+      overlayHistoryPushed = false;
+      overlayIgnorePop++;
+      try { history.back(); } catch { overlayIgnorePop = Math.max(0, overlayIgnorePop - 1); }
+    }
+  }
+  function scheduleOverlayHistorySync() {
+    Promise.resolve().then(syncOverlayHistory);
+  }
+  function closeTopOverlay() {
+    if (mobileNav.classList.contains("open")) { setMenu(false); $("#menuToggle").focus({ preventScroll: true }); return; }
+    if (policyModal.classList.contains("active")) { closePolicy(); return; }
+    if (checkoutModal.classList.contains("active")) { closeCheckout(); return; }
+    if (cartDrawer.classList.contains("active")) { setCartOpen(false); return; }
+    if (lightbox.classList.contains("active")) { closeLightbox(); return; }
+    if (modal.classList.contains("active")) { closeModal(); return; }
+  }
+  window.addEventListener("popstate", () => {
+    if (overlayIgnorePop > 0) {
+      overlayIgnorePop--;
+      scheduleOverlayHistorySync();
+      return;
+    }
+    if (!overlayHistoryPushed) return;
+    overlayHistoryPushed = false;
+    closeTopOverlay();
+    scheduleOverlayHistorySync();
+  });
   function syncScrollLock() {
     const locked = mobileNav.classList.contains("open") || modal.classList.contains("active") || lightbox.classList.contains("active") || cartDrawer.classList.contains("active") || checkoutModal.classList.contains("active") || policyModal.classList.contains("active");
     document.body.classList.toggle("scroll-lock", locked);
+    scheduleOverlayHistorySync();
   }
   function trapFocus(e, root) {
     const focusables = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', root).filter(el => el.offsetParent !== null && !el.hidden);
