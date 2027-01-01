@@ -393,6 +393,7 @@
   .bill-table th, .bill-table td { text-align: left; padding: 8px 0; border-bottom: 1px solid rgba(30,28,25,.1); }
   .bill-table td:last-child, .bill-table th:last-child { text-align: right; }
   .bill-total-line { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 600; padding-top: 6px; }
+  .bill-delivery-line { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(30,28,25,.18); font-size: .78rem; line-height: 1.6; color: #3a352d; }
   .bill-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 640px) {
     .upi-box { grid-template-columns: 1fr; text-align: center; }
@@ -1167,8 +1168,7 @@
       <div class="bill-box" id="billPrintArea"></div>
       <div class="bill-actions">
         <button type="button" class="btn btn-light" id="billPrintBtn">Print / Save PDF Bill</button>
-        <a class="btn btn-outline" id="billWaBtn" href="#" target="_blank" rel="noopener noreferrer">Send Bill on WhatsApp ↗</a>
-        <a class="btn btn-outline" id="billEmailBtn" href="#">Send Bill via Email ↗</a>
+        <a class="btn btn-outline" id="billWaBtn" href="https://wa.me/917977426058" target="_blank" rel="noopener noreferrer">WhatsApp Aayush for Delivery ↗</a>
       </div>
     </div>
   </div>
@@ -1209,6 +1209,8 @@
   /* ================= CONFIG ================= */
   const CONFIG = {
     email: "aayushshinde51@gmail.com",
+    whatsappNumber: "917977426058",
+    whatsappDisplay: "+91 79774 26058",
     instagramHandle: "@aa9ushh",
     instagramUrl: "https://www.instagram.com/aa9ushh/",
     upiId: "paytm.s58uc48@pty",
@@ -1965,16 +1967,15 @@
         <tbody>${items.map(a => `<tr><td>${esc(a.title)}</td><td>${esc(a.medium)}</td><td>${esc(a.price)}</td></tr>`).join("")}</tbody>
       </table>
       <div class="bill-total-line"><span>Total Paid (${esc(method)})</span><span>${formatINR(total)}</span></div>
+      <div class="bill-delivery-line">
+        <strong>${isPatron ? "Questions?" : "Delivery:"}</strong> Contact Aayush directly on WhatsApp at ${esc(CONFIG.whatsappDisplay)}${isPatron ? "." : " with Order ID " + esc(orderId) + "."}
+      </div>
     `;
 
-    const summary = `Order ${orderId} — Aayush Shinde Art\nMethod: ${method}\nName: ${name}\n${phone ? "Phone: " + phone + "\n" : ""}${email ? "Email: " + email + "\n" : ""}${!isPatron && address ? "Address: " + address + "\n" : ""}${refId ? "Payment Ref: " + refId + "\n" : ""}\nItems:\n` +
-      items.map(a => `- ${a.title} (${a.price})`).join("\n") + `\nTotal: ${formatINR(total)}`;
-
-    const waDigits = phone.replace(/\D/g, "");
-    const waTarget = waDigits.length >= 10 ? (waDigits.length === 10 ? "91" + waDigits : waDigits) : "";
-    $("#billWaBtn").href = `https://wa.me/${waTarget}?text=${encodeURIComponent(summary)}`;
-    const mailTo = email ? `${email},${CONFIG.email}` : CONFIG.email;
-    $("#billEmailBtn").href = `mailto:${mailTo}?subject=${encodeURIComponent("Bill & Order " + orderId + " — Aayush Shinde Art")}&body=${encodeURIComponent(summary)}`;
+    const deliveryMsg = `Hi Aayush, I've ${isPatron ? "supported" : "ordered"} on your website.\nOrder: ${orderId}\nName: ${name}\n${phone ? "Phone: " + phone + "\n" : ""}${email ? "Email: " + email + "\n" : ""}${!isPatron && address ? "Address: " + address + "\n" : ""}${refId ? "Payment Ref: " + refId + "\n" : ""}Items:\n` +
+      items.map(a => `- ${a.title} (${a.price})`).join("\n") + `\nTotal: ${formatINR(total)}${isPatron ? "" : "\nPlease arrange delivery."}`;
+    $("#billWaBtn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(deliveryMsg)}`;
+    $("#billWaBtn").textContent = isPatron ? "WhatsApp Aayush ↗" : "WhatsApp Aayush for Delivery ↗";
 
     cart = cart.filter(id => !checkoutIds.includes(id));
     renderCart();
